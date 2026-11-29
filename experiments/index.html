@@ -45,95 +45,98 @@
         </div>
       </div>
       <div class="contact reveal-words">
-        <a href="mailto:riddhimanpaul.ux@gmail.com">riddhimanpaul.ux@gmail.com</a>
-        <a href="https://www.linkedin.com/in/REPLACE-ME" target="_blank" rel="noopener">LinkedIn</a>
+        <p>→ <a class="lnk" href="mailto:riddhimanpaul.ux@gmail.com">riddhimanpaul.ux@gmail.com</a></p>
+        <p>→ <a class="lnk" href="https://www.linkedin.com/in/riddhiman-paul-681387343/" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
     </aside>
 
     <!-- RIGHT — scrolls -->
     <main class="right" id="main">
       <!--
-        Each card is one <a class="exp">. To add an item, copy a card and set:
+        To add an item, copy one <a class="exp"> and set:
           data-kind  → ui | project | code   (space-separate to use more than one)
           href       → live link, Figma/Dribbble shot, or case study
-          image      → put an <img> inside .ph (it covers the tile automatically)
-        Add class "is-wide" to make a card span both columns.
+          .exp__thumb → put an <img> inside to replace the placeholder
       -->
-      <div class="exp-grid">
-
-        <a class="exp is-wide rise" data-kind="project" href="../" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E01] Fleetline</span><span class="label">Project · YYYY</span></div>
-          <div class="ph exp__media"><img src="../assets/img/fleetline.webp" width="1892" height="820" alt="Fleetline dispatcher dashboard" loading="lazy"></div>
-          <div class="exp__body">
-            <p class="mono">Dispatcher intelligence for mid-sized Indian logistics fleets, replacing scattered phone calls with institutional memory.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">B2B</span><span class="tag">Logistics</span><span class="tag">Dashboard</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+      <div class="exp-wrap">
+        <div class="exp-bar">
+          <span>Index — <span data-shown>08</span> items</span>
+          <div class="views" role="group" aria-label="View">
+            <span>View</span>
+            <button type="button" data-set-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-set-view="list" aria-pressed="false">List</button>
           </div>
-        </a>
+        </div>
 
-        <a class="exp rise" data-kind="project ui" href="../" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E02] Pulse.</span><span class="label">Project · YYYY</span></div>
-          <div class="ph exp__media"><img src="../assets/img/pulse-detail.webp" width="1663" height="1037" alt="Pulse podcast player screens" loading="lazy"></div>
-          <div class="exp__body">
-            <p class="mono">Podcast app bridging listeners and creators with in-episode polls, feedback and discussion prompts.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Mobile</span><span class="tag">Audio</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+        <div class="exp-grid">
+          <div class="exp-list" data-view="grid">
+        <a class="exp rise" data-kind="project" href="../">
+          <span class="exp__id">EXP-001</span>
+          <span class="exp__thumb ph"><img src="../assets/img/fleetline.webp" alt="Fleetline dispatcher dashboard" loading="lazy"></span>
+          <span class="exp__title">Fleetline</span>
+          <span class="exp__desc">Dispatcher intelligence for mid-sized Indian logistics fleets.</span>
+          <span class="exp__row"><span class="exp__kind">Project</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="project ui" href="../">
+          <span class="exp__id">EXP-002</span>
+          <span class="exp__thumb ph"><img src="../assets/img/pulse-detail.webp" alt="Pulse podcast player screens" loading="lazy"></span>
+          <span class="exp__title">Pulse.</span>
+          <span class="exp__desc">Podcast app bridging listeners and creators with in-episode polls.</span>
+          <span class="exp__row"><span class="exp__kind">Project</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="ui" href="#">
+          <span class="exp__id">EXP-003</span>
+          <span class="exp__thumb ph"><span>Add shot / video</span></span>
+          <span class="exp__title">UI exploration</span>
+          <span class="exp__desc">One line on the idea: what you were exploring and why.</span>
+          <span class="exp__row"><span class="exp__kind">UI</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="code" href="#">
+          <span class="exp__id">EXP-004</span>
+          <span class="exp__thumb ph"><span>Add screenshot</span></span>
+          <span class="exp__title">Vibe-coded build</span>
+          <span class="exp__desc">What it does in one line.</span>
+          <span class="exp__row"><span class="exp__kind">Code</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="ui" href="#">
+          <span class="exp__id">EXP-005</span>
+          <span class="exp__thumb ph"><span>Add shot / video</span></span>
+          <span class="exp__title">UI exploration</span>
+          <span class="exp__desc">One line on the idea: what you were exploring and why.</span>
+          <span class="exp__row"><span class="exp__kind">UI</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="code" href="#">
+          <span class="exp__id">EXP-006</span>
+          <span class="exp__thumb ph"><span>Add screenshot</span></span>
+          <span class="exp__title">Vibe-coded build</span>
+          <span class="exp__desc">What it does in one line.</span>
+          <span class="exp__row"><span class="exp__kind">Code</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="project" href="#">
+          <span class="exp__id">EXP-007</span>
+          <span class="exp__thumb ph"><span>Add cover</span></span>
+          <span class="exp__title">Past project</span>
+          <span class="exp__desc">Client or context, the problem, and your role.</span>
+          <span class="exp__row"><span class="exp__kind">Project</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="exp rise" data-kind="code" href="#">
+          <span class="exp__id">EXP-008</span>
+          <span class="exp__thumb ph"><span>Add screenshot</span></span>
+          <span class="exp__title">Vibe-coded build</span>
+          <span class="exp__desc">What it does in one line.</span>
+          <span class="exp__row"><span class="exp__kind">Code</span><span class="exp__year">YYYY</span></span>
+          <span class="exp__arrow" aria-hidden="true">↗</span>
+        </a>
           </div>
-        </a>
-
-        <a class="exp rise" data-kind="ui" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E03] UI exploration</span><span class="label">UI · YYYY</span></div>
-          <div class="ph exp__media"><span>Add shot / video</span></div>
-          <div class="exp__body">
-            <p class="mono">One line on the idea: what you were exploring and why.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Interaction</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <a class="exp rise" data-kind="code" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E04] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
-          <div class="ph exp__media"><span>Add screenshot</span></div>
-          <div class="exp__body">
-            <p class="mono">What it does in one line. Built with Cursor / Claude Code over a weekend.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Live</span><span class="tag">Web</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <a class="exp rise" data-kind="ui" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E05] UI exploration</span><span class="label">UI · YYYY</span></div>
-          <div class="ph exp__media"><span>Add shot / video</span></div>
-          <div class="exp__body">
-            <p class="mono">One line on the idea: what you were exploring and why.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Visual</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <a class="exp is-wide rise" data-kind="code" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E06] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
-          <div class="ph exp__media"><span>Add screenshot</span></div>
-          <div class="exp__body">
-            <p class="mono">What it does in one line, and the one thing you learned building it.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Tool</span><span class="tag">Open source</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <a class="exp rise" data-kind="project" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E07] Past project</span><span class="label">Project · YYYY</span></div>
-          <div class="ph exp__media"><span>Add cover</span></div>
-          <div class="exp__body">
-            <p class="mono">Client or context, the problem, and your role, in one line.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Client</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <a class="exp rise" data-kind="code" href="#" data-cursor="Open ↗">
-          <div class="exp__head"><span>[E08] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
-          <div class="ph exp__media"><span>Add screenshot</span></div>
-          <div class="exp__body">
-            <p class="mono">What it does in one line.</p>
-            <div class="exp__meta"><div class="tags"><span class="tag">Experiment</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
-          </div>
-        </a>
-
-        <p class="empty" data-empty hidden>Nothing here yet.</p>
+          <p class="empty" data-empty hidden>Nothing here yet.</p>
+        </div>
       </div>
 
       <footer class="footer">
