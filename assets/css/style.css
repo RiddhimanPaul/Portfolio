@@ -296,25 +296,25 @@ a.block__media:hover { opacity: 0.6; }
 }
 .block__foot .mono { max-width: 539px; }
 
+/* "View Case Study": an old-school hyperlink — blue + underline;
+   on hover it reads like selected text (blue block, white text) */
 .btn {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 8px 12px;
-  border-radius: 2px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  gap: 10px;
+  padding: 2px 4px;
+  margin: 0 -4px;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
-.btn:hover { background: #0000c0; }
-.btn:active { transform: translateY(1px); }
-.btn svg { width: 14px; height: 14px; }
+.btn:hover { background: var(--accent); color: #fff; text-decoration-color: transparent; }
+.btn svg { width: 17px; height: 17px; }
 
 /* ---------- Footer ------------------------------------------------------ */
 
