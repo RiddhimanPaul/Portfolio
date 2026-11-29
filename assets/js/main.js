@@ -423,7 +423,12 @@
             el.querySelector(".album__cover").setAttribute("aria-label", "Listen to " + el.dataset.track + " on Spotify");
             return;
           }
+          var start = parseFloat(el.dataset.start) || 0;     // e.g. Feather starts at 0:12
           audio.src = url;
+          if (start) {
+            var seek = function () { audio.removeEventListener("loadedmetadata", seek); try { audio.currentTime = start; } catch (e) {} };
+            audio.addEventListener("loadedmetadata", seek);
+          }
           var p = audio.play();
           if (p && p.then) {
             p.then(function () { if (current === el) setState(el, "playing"); },
