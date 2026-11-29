@@ -180,6 +180,29 @@
     update();
   }
 
+  /* ---- Click as each case study card scrolls into focus (Home) ---------- */
+  var tickCards = document.querySelectorAll("[data-tick]");
+  if (tickCards.length) {
+    var cardIdx = -1;
+    var cardUpdate = function () {
+      var line = window.innerHeight * 0.4;
+      var idx = 0;
+      tickCards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) idx = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = tickCards.length - 1;
+      if (idx === cardIdx) return;
+      var first = cardIdx === -1;
+      cardIdx = idx;
+      if (!first) tick();
+    };
+    var cardBusy = false;
+    window.addEventListener("scroll", function () {
+      if (cardBusy) return;
+      cardBusy = true;
+      requestAnimationFrame(function () { cardBusy = false; cardUpdate(); });
+    }, { passive: true });
+    cardUpdate();
+  }
+
   /* ---- Experiments: filter + grid/list view ----------------------------- */
   var list = document.querySelector("[data-view]");
   var filterBtns = document.querySelectorAll("[data-filter]");
