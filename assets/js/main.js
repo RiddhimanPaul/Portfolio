@@ -56,7 +56,7 @@
     var bp = ctx.createBiquadFilter();
     bp.type = "bandpass"; bp.frequency.value = 2800; bp.Q.value = 0.8;
     var g1 = ctx.createGain();
-    g1.gain.setValueAtTime(1.6, now);
+    g1.gain.setValueAtTime(0.75, now);
     g1.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
     src.connect(bp); bp.connect(g1); g1.connect(ctx.destination);
     src.start(now);
@@ -67,7 +67,7 @@
     o.type = "triangle";
     o.frequency.setValueAtTime(1500, now);
     o.frequency.exponentialRampToValueAtTime(420, now + 0.03);
-    g2.gain.setValueAtTime(0.35, now);
+    g2.gain.setValueAtTime(0.16, now);
     g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
     o.connect(g2); g2.connect(ctx.destination);
     o.start(now); o.stop(now + 0.04);
