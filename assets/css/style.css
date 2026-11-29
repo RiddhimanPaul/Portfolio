@@ -467,12 +467,13 @@ a.block__media:hover { opacity: 0.6; }
   color: var(--text);
 }
 .exp-bar .views { display: flex; gap: 8px; align-items: center; }
-.exp-bar .views > span { color: var(--muted); margin-right: 2px; }
 .exp-bar button {
   padding: 4px 10px; border: 1px solid var(--line); background: transparent;
   color: var(--ink); font: inherit; letter-spacing: inherit; cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
+.exp-bar button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; }
+.exp-bar button svg { width: 14px; height: 14px; fill: currentColor; }
 .exp-bar button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .exp-bar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
