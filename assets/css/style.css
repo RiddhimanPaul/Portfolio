@@ -173,6 +173,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Body copy -------------------------------------------------- */
 
 .prose p + p { margin-top: 1.45em; }
+.prose--short { display: none; }
 
 /* Inline link: underlined; on hover it reads like selected text */
 .lnk,
@@ -523,31 +524,94 @@ a.block__media:hover { opacity: 0.6; }
 }
 
 @media (max-width: 809.98px) {
-  :root { --pad-l: 16px; --pad-r: 16px; }
+  :root { --pad-l: 16px; --pad-r: 16px; --gut: 16px; }
 
-  .topbar { padding: 0 16px; justify-content: space-between; }
-  .topbar .mark { display: block; }
-  .nav { width: auto; gap: 18px; display: flex; }
+  /* full-height gutter rule down the left edge */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: var(--gut);
+    width: 1px;
+    background: var(--line);
+    z-index: 5;
+    pointer-events: none;
+  }
+  body { padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
+
+  /* the top bar becomes a fixed bottom nav */
+  .topbar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: var(--gut);
+    right: 0;
+    z-index: 20;
+    height: calc(56px + env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+    justify-content: center;
+  }
+  .topbar .mark,
   .sound { display: none; }
+  .nav { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: 0 16px; text-align: center; }
+  .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-  .shell { display: block; padding: 0 16px; }
+  .shell { display: block; padding: 40px 0 0 var(--gut); }
 
-  .left { position: relative; top: 0; height: auto; border: 0; border-bottom: 1px solid var(--line); padding: 32px 0 40px; }
+  /* hero */
+  .left {
+    position: relative;
+    top: 0;
+    height: auto;
+    gap: 40px;
+    padding: 40px 16px 48px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
   .left__scroll { overflow: visible; }
-  .left .name { display: none; }
-  .left__top { gap: 0; }
+  .left__top { gap: 21px; }
+  .left [data-spy] { display: none; }
+  .contact { gap: 16px; }
+  .prose--long { display: none; }
+  .prose--short { display: block; }
 
-  .right { padding-top: 32px; }
+  .right { padding-top: 0; }
 
-  .block { gap: 20px; padding-bottom: 64px; }
-  .block__head { width: 100%; padding-left: 16px; }
+  /* crosshair where each divider meets the gutter */
+  .left::before,
+  .block::after,
+  .exp-grid::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    bottom: -7px;
+    width: 13px;
+    height: 13px;
+    opacity: 0.6;
+    z-index: 6;
+    background:
+      linear-gradient(#3e3e3e, #3e3e3e) 6px 0 / 1px 13px no-repeat,
+      linear-gradient(#3e3e3e, #3e3e3e) 0 6px / 13px 1px no-repeat;
+  }
+
+  /* blocks: head, description, then a full-bleed image sitting on the divider */
+  .block { gap: 0; padding: 48px 0 0; margin: 0; }
+  .block__head { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 0 16px; margin-bottom: 24px; }
   .block__head > * { width: auto; }
-  .block__top .dl { position: static; transform: none; margin: 12px 0 0 16px; display: inline-flex; }
-  .block__media { height: auto; }
-  .block__media img { height: auto; }
-  .block__foot { padding: 0 16px; }
+  .block__foot { order: 1; padding: 0 16px; margin-bottom: 28px; }
+  .block__foot .mono { max-width: none; }
+  .block__foot .btn { display: none; }
+  .block__media { order: 2; height: auto; aspect-ratio: 16 / 10; }
+  .block__media img { height: 100%; }
 
-  .section-body { padding: 0; }
+  /* About */
+  .block__top .dl { position: static; transform: none; margin: -12px 0 24px 16px; display: inline-flex; }
+  .section-body { padding: 0 16px 48px; }
   .cv { gap: 44px; }
   .cv__row { grid-template-columns: 1fr auto; }
   .cv__title { grid-column: 1; grid-row: 1; }
@@ -561,14 +625,19 @@ a.block__media:hover { opacity: 0.6; }
   .art-grid { grid-template-columns: repeat(2, 1fr); }
   .albums { grid-template-columns: 1fr; }
 
-  .exp-wrap { padding: 0; }
-  .exp-grid { padding: 40px 0 64px; }
-  .exp-grid::after { left: 0; }
+  /* Experiments */
+  .exp-wrap { padding: 40px 0 0; }
+  .exp-bar,
+  .exp-list,
+  .empty { padding-left: 16px; padding-right: 16px; }
+  .exp-grid { padding: 40px 0 48px; margin: 0; }
   [data-view="grid"].exp-list { grid-template-columns: 1fr; gap: 56px; }
   [data-view="list"] .exp { grid-template-columns: 40px 1fr 20px; row-gap: 2px; }
   [data-view="list"] .exp__kind { grid-column: 2; grid-row: 2; }
   [data-view="list"] .exp__year { display: none; }
   [data-view="list"] .exp__arrow { grid-column: 3; }
+
+  .footer { padding: 48px 16px; }
 }
 
 
