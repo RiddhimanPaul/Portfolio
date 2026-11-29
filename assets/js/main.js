@@ -318,7 +318,7 @@
   }
 
   /* ---- Album previews (About) ----------------------------------------- */
-  /* Clicking a cover plays Apple's official 30-second preview of one track.
+  /* Clicking the small label on a cover plays Apple's official 30-second preview of one track.
      The preview URL is looked up in the visitor's browser through the public
      iTunes Search API (JSONP, no key needed). If nothing is found, the album
      opens on Spotify instead. Only one preview plays at a time. */
@@ -377,7 +377,7 @@
     var setState = function (el, state) {
       el.classList.toggle("is-loading", state === "loading");
       el.classList.toggle("is-playing", state === "playing");
-      var btn = el.querySelector(".album__cover");
+      var btn = el.querySelector(".album__pill");
       var label = (state === "playing" ? "Pause" : "Play 30-second preview of") + " " + el.dataset.track + " by " + el.dataset.artist;
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
@@ -403,11 +403,11 @@
     audio.addEventListener("ended", stop);
 
     albums.forEach(function (el) {
-      el.querySelector(".album__cover").addEventListener("click", function () {
+      el.querySelector(".album__pill").addEventListener("click", function () {
         if (el.classList.contains("no-preview")) { window.open(el.dataset.fallback, "_blank", "noopener"); return; }
         if (current === el) {                       // toggle pause / resume on the same album
           if (audio.paused) { audio.play(); setState(el, "playing"); }
-          else { audio.pause(); el.classList.remove("is-playing"); el.querySelector(".album__cover").setAttribute("aria-pressed", "false"); }
+          else { audio.pause(); el.classList.remove("is-playing"); el.querySelector(".album__pill").setAttribute("aria-pressed", "false"); }
           return;
         }
         stop();
@@ -420,15 +420,10 @@
             current = null;
             el.classList.add("no-preview");
             el.querySelector(".album__song").textContent = "Listen on Spotify";
-            el.querySelector(".album__cover").setAttribute("aria-label", "Listen to " + el.dataset.track + " on Spotify");
+            el.querySelector(".album__pill").setAttribute("aria-label", "Listen to " + el.dataset.track + " on Spotify");
             return;
           }
-          var start = parseFloat(el.dataset.start) || 0;     // e.g. Feather starts at 0:12
           audio.src = url;
-          if (start) {
-            var seek = function () { audio.removeEventListener("loadedmetadata", seek); try { audio.currentTime = start; } catch (e) {} };
-            audio.addEventListener("loadedmetadata", seek);
-          }
           var p = audio.play();
           if (p && p.then) {
             p.then(function () { if (current === el) setState(el, "playing"); },
