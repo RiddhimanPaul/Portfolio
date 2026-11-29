@@ -50,26 +50,26 @@
     if (now - lastClick < 0.04) return; // never machine-gun
     lastClick = now;
 
-    // soft mouse-click: a short, dull noise tick plus a low "thock"
+    // crisp but quiet mouse-click: a very short bright transient plus a tiny tick
     var src = ctx.createBufferSource();
     src.buffer = noiseBuf;
     var bp = ctx.createBiquadFilter();
-    bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.7;
+    bp.type = "bandpass"; bp.frequency.value = 3600; bp.Q.value = 1.1;
     var g1 = ctx.createGain();
-    g1.gain.setValueAtTime(0.3, now);
-    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
+    g1.gain.setValueAtTime(0.5, now);
+    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.009);
     src.connect(bp); bp.connect(g1); g1.connect(ctx.destination);
     src.start(now);
 
     var o = ctx.createOscillator();
     var g2 = ctx.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(240, now);
-    o.frequency.exponentialRampToValueAtTime(110, now + 0.022);
-    g2.gain.setValueAtTime(0.13, now);
-    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+    o.type = "triangle";
+    o.frequency.setValueAtTime(1900, now);
+    o.frequency.exponentialRampToValueAtTime(800, now + 0.012);
+    g2.gain.setValueAtTime(0.09, now);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.016);
     o.connect(g2); g2.connect(ctx.destination);
-    o.start(now); o.stop(now + 0.04);
+    o.start(now); o.stop(now + 0.02);
   }
 
   /* Sound toggle in the top bar */
