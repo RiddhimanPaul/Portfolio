@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments — Riddhiman Paul</title>
+  <meta name="description" content="UI explorations, past projects and vibe-coded builds by Riddhiman Paul.">
+  <meta property="og:title" content="Experiments — Riddhiman Paul">
+  <meta name="theme-color" content="#f8f8f8">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="mark" href="../">Riddhiman Paul.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../about/">About</a>
+      <a href="./" aria-current="page">Experiments</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT — sticky -->
+    <aside class="left">
+      <div class="left__top">
+        <a class="name fade" href="../" data-text="Riddhiman Paul.">Riddhiman Paul.</a>
+        <div class="left__scroll">
+          <div class="prose reveal-words">
+            <p>A running log of everything outside the case studies: UI explorations, past projects, and things I’ve vibe-coded into existence.</p>
+            <p>Some are polished, most are sketches. All of them taught me something.</p>
+          </div>
+
+          <div class="index fade" role="group" aria-label="Filter experiments">
+            <button type="button" data-filter="all" aria-pressed="true" class="is-active"><span>Everything</span><span class="count">00</span></button>
+            <button type="button" data-filter="ui" aria-pressed="false"><span>UI work</span><span class="count">00</span></button>
+            <button type="button" data-filter="project" aria-pressed="false"><span>Past projects</span><span class="count">00</span></button>
+            <button type="button" data-filter="code" aria-pressed="false"><span>Vibe-coded</span><span class="count">00</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="contact reveal-words">
+        <a href="mailto:riddhimanpaul.ux@gmail.com">riddhimanpaul.ux@gmail.com</a>
+        <a href="https://www.linkedin.com/in/REPLACE-ME" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </aside>
+
+    <!-- RIGHT — scrolls -->
+    <main class="right" id="main">
+      <!--
+        Each card is one <a class="exp">. To add an item, copy a card and set:
+          data-kind  → ui | project | code   (space-separate to use more than one)
+          href       → live link, Figma/Dribbble shot, or case study
+          image      → put an <img> inside .ph (it covers the tile automatically)
+        Add class "is-wide" to make a card span both columns.
+      -->
+      <div class="exp-grid">
+
+        <a class="exp is-wide rise" data-kind="project" href="../" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E01] Fleetline</span><span class="label">Project · YYYY</span></div>
+          <div class="ph exp__media"><img src="../assets/img/fleetline.webp" width="1892" height="820" alt="Fleetline dispatcher dashboard" loading="lazy"></div>
+          <div class="exp__body">
+            <p class="mono">Dispatcher intelligence for mid-sized Indian logistics fleets, replacing scattered phone calls with institutional memory.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">B2B</span><span class="tag">Logistics</span><span class="tag">Dashboard</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="project ui" href="../" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E02] Pulse.</span><span class="label">Project · YYYY</span></div>
+          <div class="ph exp__media"><img src="../assets/img/pulse-detail.webp" width="1663" height="1037" alt="Pulse podcast player screens" loading="lazy"></div>
+          <div class="exp__body">
+            <p class="mono">Podcast app bridging listeners and creators with in-episode polls, feedback and discussion prompts.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Mobile</span><span class="tag">Audio</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="ui" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E03] UI exploration</span><span class="label">UI · YYYY</span></div>
+          <div class="ph exp__media"><span>Add shot / video</span></div>
+          <div class="exp__body">
+            <p class="mono">One line on the idea: what you were exploring and why.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Interaction</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="code" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E04] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
+          <div class="ph exp__media"><span>Add screenshot</span></div>
+          <div class="exp__body">
+            <p class="mono">What it does in one line. Built with Cursor / Claude Code over a weekend.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Live</span><span class="tag">Web</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="ui" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E05] UI exploration</span><span class="label">UI · YYYY</span></div>
+          <div class="ph exp__media"><span>Add shot / video</span></div>
+          <div class="exp__body">
+            <p class="mono">One line on the idea: what you were exploring and why.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Visual</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp is-wide rise" data-kind="code" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E06] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
+          <div class="ph exp__media"><span>Add screenshot</span></div>
+          <div class="exp__body">
+            <p class="mono">What it does in one line, and the one thing you learned building it.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Tool</span><span class="tag">Open source</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="project" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E07] Past project</span><span class="label">Project · YYYY</span></div>
+          <div class="ph exp__media"><span>Add cover</span></div>
+          <div class="exp__body">
+            <p class="mono">Client or context, the problem, and your role, in one line.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Client</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <a class="exp rise" data-kind="code" href="#" data-cursor="Open ↗">
+          <div class="exp__head"><span>[E08] Vibe-coded build</span><span class="label">Code · YYYY</span></div>
+          <div class="ph exp__media"><span>Add screenshot</span></div>
+          <div class="exp__body">
+            <p class="mono">What it does in one line.</p>
+            <div class="exp__meta"><div class="tags"><span class="tag">Experiment</span></div><span class="exp__arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+
+        <p class="empty" data-empty hidden>Nothing here yet.</p>
+      </div>
+
+      <footer class="footer">
+        <span aria-hidden="true">✳︎</span>
+        <span>Designed by Riddhiman, 2026 // V3.4</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
