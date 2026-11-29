@@ -39,7 +39,7 @@
     var c = ensureCtx();
     if (c && c.state !== "running") c.resume().then(paint, function () {});
   }
-  ["pointerdown", "mousedown", "click", "keydown", "touchend"].forEach(function (ev) {
+  ["pointerdown", "mousedown", "click", "keydown", "touchstart", "touchend", "wheel"].forEach(function (ev) {
     window.addEventListener(ev, unlock, { passive: true, capture: true });
   });
 
@@ -149,27 +149,35 @@
 
   /* ---- Scroll-spy for the left index (About) + click on change ---------- */
   var spyLinks = document.querySelectorAll("[data-spy] a[href^='#']");
-  if (spyLinks.length && "IntersectionObserver" in window) {
-    var map = {};
+  if (spyLinks.length) {
+    var targets = [];
     spyLinks.forEach(function (a) {
       var t = document.querySelector(a.getAttribute("href"));
-      if (t) map[t.id] = a;
+      if (t) targets.push({ el: t, link: a });
     });
-    var visible = {};
-    var activeId = null;
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-      var current = null;
-      Object.keys(map).some(function (id) { if (visible[id]) { current = id; return true; } return false; });
-      if (!current || current === activeId) return;
-      var first = activeId === null;
-      activeId = current;
+    var activeIdx = -1;
+    var update = function () {
+      var line = window.innerHeight * 0.4;          // section "owns" the screen once it crosses this line
+      var idx = 0;
+      targets.forEach(function (t, i) { if (t.el.getBoundingClientRect().top <= line) idx = i; });
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) idx = targets.length - 1;        // last section can't reach the line, so pin it at the bottom
+      if (idx === activeIdx) return;
+      var first = activeIdx === -1;
+      activeIdx = idx;
       spyLinks.forEach(function (a) { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
-      map[current].classList.add("is-active");
-      map[current].setAttribute("aria-current", "true");
+      targets[idx].link.classList.add("is-active");
+      targets[idx].link.setAttribute("aria-current", "true");
       if (!first) tick();
-    }, { rootMargin: "-38px 0px -55% 0px", threshold: 0 });
-    Object.keys(map).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    };
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ---- Experiments: filter + grid/list view ----------------------------- */
