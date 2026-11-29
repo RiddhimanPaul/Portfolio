@@ -224,6 +224,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Project / section blocks ------------------------------------ */
 
 .block {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -344,8 +345,9 @@ a.block__media:hover { opacity: 0.6; }
 .section-body { padding: 0 var(--pad-r) 0 var(--pad-l); }
 
 /* CV rows: date | role | company on one line, thin rule, then description */
-.cv { display: flex; flex-direction: column; gap: 56px; }
-.cv__row { display: grid; grid-template-columns: 42.5% 1fr auto; align-items: baseline; }
+.cv { display: flex; flex-direction: column; gap: 44px; margin-top: 20px; }
+/* column 1 ends exactly where the section title starts: 58.65% of the block minus the 125px title box, minus the 38px body padding */
+.cv__row { display: grid; grid-template-columns: calc(58.65cqw - 163px) 1fr auto; align-items: baseline; }
 .cv__date { grid-column: 1; grid-row: 1; font-size: 14px; color: var(--muted); }
 .cv__title { grid-column: 2; grid-row: 1; font-size: 16px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); }
 .cv__org { grid-column: 3; grid-row: 1; color: var(--text-strong); }
@@ -354,7 +356,7 @@ a.block__media:hover { opacity: 0.6; }
 .cv__desc p + p { margin-top: 4px; }
 
 /* Skills & Tools rows */
-.cv__row--list { grid-template-columns: 42.5% 1fr; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.cv__row--list { grid-template-columns: calc(58.65cqw - 163px) 1fr; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
 .cv__row--list .cv__date { padding-top: 2px; }
 .cols { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 24px; font-size: 14px; color: var(--text-strong); }
 .cols li::before { content: "→ "; color: var(--muted); }
@@ -513,8 +515,8 @@ a.block__media:hover { opacity: 0.6; }
   .block__head { width: 75%; }
   .block__media { height: 340px; }
   .block__foot { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .cv__row { grid-template-columns: 34% 1fr auto; }
-  .cv__row--list { grid-template-columns: 34% 1fr; }
+  .cv__row { grid-template-columns: calc(75cqw - 163px) 1fr auto; }
+  .cv__row--list { grid-template-columns: calc(75cqw - 163px) 1fr; }
   .art-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
