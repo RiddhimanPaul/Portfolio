@@ -14,29 +14,38 @@
   }
 
   /* ---- Click sound (synthesised, no audio files) ------------------------ */
-  /* Browsers only allow audio after a real interaction (click / key / tap),
-     so the AudioContext is created on the first one. Scrolling alone can't
-     unlock it. */
-  var soundOn = store("sound") !== "off";
+  /* Browsers keep audio locked until the visitor clicks, taps or presses a key
+     on the page. Scrolling or moving the mouse can't unlock it, and the lock
+     resets on every page load. So the toggle says "click to enable" until the
+     first click anywhere, then switches to "on". */
+  var wantSound = store("sound") !== "off";
   var ctx = null;
   var noiseBuf = null;
+  var paint = function () {};
 
-  function unlock() {
-    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+  function ensureCtx() {
+    if (ctx) return ctx;
     var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+    if (!AC) return null;
     ctx = new AC();
+    ctx.onstatechange = function () { paint(); };
     noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.03), ctx.sampleRate);
     var d = noiseBuf.getChannelData(0);
-    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.5);
+    return ctx;
   }
-  ["pointerdown", "keydown", "touchend"].forEach(function (ev) {
-    window.addEventListener(ev, unlock, { passive: true });
+  function unlock() {
+    if (!wantSound) return;
+    var c = ensureCtx();
+    if (c && c.state !== "running") c.resume().then(paint, function () {});
+  }
+  ["pointerdown", "mousedown", "click", "keydown", "touchend"].forEach(function (ev) {
+    window.addEventListener(ev, unlock, { passive: true, capture: true });
   });
 
   var lastClick = 0;
   function tick() {
-    if (!soundOn || reduceMotion || isPhone() || !ctx || ctx.state !== "running") return;
+    if (!wantSound || reduceMotion || isPhone() || !ctx || ctx.state !== "running") return;
     var now = ctx.currentTime;
     if (now - lastClick < 0.04) return; // never machine-gun
     lastClick = now;
@@ -44,24 +53,24 @@
     // short filtered noise burst = the "snap"
     var src = ctx.createBufferSource();
     src.buffer = noiseBuf;
-    var hp = ctx.createBiquadFilter();
-    hp.type = "bandpass"; hp.frequency.value = 3200; hp.Q.value = 0.9;
+    var bp = ctx.createBiquadFilter();
+    bp.type = "bandpass"; bp.frequency.value = 2800; bp.Q.value = 0.8;
     var g1 = ctx.createGain();
-    g1.gain.setValueAtTime(0.5, now);
-    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
-    src.connect(hp); hp.connect(g1); g1.connect(ctx.destination);
+    g1.gain.setValueAtTime(1.6, now);
+    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    src.connect(bp); bp.connect(g1); g1.connect(ctx.destination);
     src.start(now);
 
     // tiny pitched tick = the "body" of the click
     var o = ctx.createOscillator();
     var g2 = ctx.createGain();
-    o.type = "square";
-    o.frequency.setValueAtTime(1900, now);
-    o.frequency.exponentialRampToValueAtTime(700, now + 0.02);
-    g2.gain.setValueAtTime(0.06, now);
-    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+    o.type = "triangle";
+    o.frequency.setValueAtTime(1500, now);
+    o.frequency.exponentialRampToValueAtTime(420, now + 0.03);
+    g2.gain.setValueAtTime(0.35, now);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
     o.connect(g2); g2.connect(ctx.destination);
-    o.start(now); o.stop(now + 0.03);
+    o.start(now); o.stop(now + 0.04);
   }
 
   /* Sound toggle in the top bar */
@@ -70,15 +79,19 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sound";
-    var paint = function () {
-      btn.textContent = "Sound: " + (soundOn ? "on" : "off");
-      btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    paint = function () {
+      var running = ctx && ctx.state === "running";
+      btn.textContent = !wantSound ? "Sound: off" : running ? "Sound: on" : "Sound: click anywhere to enable";
+      btn.setAttribute("aria-pressed", wantSound ? "true" : "false");
     };
     btn.addEventListener("click", function () {
-      soundOn = !soundOn;
-      store("sound", soundOn ? "on" : "off");
+      wantSound = !wantSound;
+      store("sound", wantSound ? "on" : "off");
+      if (wantSound) {
+        var c = ensureCtx();
+        if (c) c.resume().then(function () { paint(); tick(); }, paint);
+      }
       paint();
-      if (soundOn) { unlock(); setTimeout(tick, 30); }
     });
     paint();
     bar.insertBefore(btn, bar.firstChild);
