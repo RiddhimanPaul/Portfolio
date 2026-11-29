@@ -568,3 +568,109 @@ a.block__media:hover { opacity: 0.6; }
   [data-view="list"] .exp__year { display: none; }
   [data-view="list"] .exp__arrow { grid-column: 3; }
 }
+
+
+/* ==========================================================================
+   Opening loader
+   ========================================================================== */
+
+html.is-loading { overflow: hidden; }
+
+/* covers the page from the very first paint, until the loader markup exists */
+html.is-loading:not(.ld-ready)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bg);
+  animation: ldFailsafe 0s linear 6s forwards;   /* if scripts never run, don't trap the visitor */
+}
+@keyframes ldFailsafe { to { opacity: 0; visibility: hidden; } }
+
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.ld.is-out {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s steps(8, end);
+  pointer-events: none;
+}
+
+.ld__lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 12px, rgba(0, 0, 0, 0.037) 12px 13px);
+}
+
+/* corner crop marks, same language as the page dividers */
+.ld__c { position: absolute; width: 14px; height: 14px; border: 0 solid rgba(62, 62, 62, 0.55); }
+.ld__c--tl { top: 20px; left: 20px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.ld__c--tr { top: 20px; right: 20px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.ld__c--bl { bottom: 20px; left: 20px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.ld__c--br { bottom: 20px; right: 20px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.ld__row {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--mono-text);
+}
+.ld__row--top { top: 44px; }
+.ld__row--bottom { bottom: 44px; }
+.ld__status { width: 130px; color: var(--ink-2); }
+.ld__pct { width: 130px; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* segmented progress bar */
+.ld__bar { display: flex; gap: 3px; align-items: center; }
+.ld__bar i { display: block; width: 6px; height: 12px; background: rgba(0, 0, 0, 0.12); }
+.ld__bar i.on { background: var(--ink-2); }
+
+/* the mark */
+.ld__logo { position: relative; width: min(224px, 52vw); aspect-ratio: 172 / 96; color: var(--ink-2); transition: color 0.1s; }
+.ld__logo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ld__ghost { opacity: 0.09; }
+.ld__mark { clip-path: inset(0 0 100% 0); }
+.ld.is-ready .ld__logo { color: var(--accent); }
+
+/* scanning line that rides the leading edge of the reveal */
+.ld__scan {
+  position: absolute;
+  left: -18px;
+  right: -18px;
+  top: 0;
+  height: 1px;
+  background: var(--accent);
+}
+.ld__scan::before,
+.ld__scan::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--accent); }
+.ld__scan::before { left: 0; }
+.ld__scan::after { right: 0; }
+
+@media (max-width: 809.98px) {
+  .ld__row { left: 32px; right: 32px; }
+  .ld__row--top { top: 36px; }
+  .ld__row--bottom { bottom: 36px; gap: 12px; }
+  .ld__status,
+  .ld__pct { width: auto; }
+  .ld__bar { gap: 2px; }
+  .ld__bar i { width: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld.is-out { transition: none; }
+}
