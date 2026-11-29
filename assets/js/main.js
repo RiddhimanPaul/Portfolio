@@ -43,6 +43,14 @@
     window.addEventListener(ev, unlock, { passive: true, capture: true });
   });
 
+  // Ask for audio straight away. Browsers allow this when they trust the site
+  // (e.g. you've visited before, came from another page of the site, or allow
+  // auto-play). Otherwise it stays suspended and the first click/tap/key unlocks it.
+  if (wantSound) {
+    var c0 = ensureCtx();
+    if (c0 && c0.state !== "running") { try { c0.resume().catch(function () {}); } catch (e) {} }
+  }
+
   var lastClick = 0;
   function tick() {
     if (!wantSound || reduceMotion || isPhone() || !ctx || ctx.state !== "running") return;
