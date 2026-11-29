@@ -161,9 +161,6 @@
     if (!doc.classList.contains("is-loading")) { done(); return; }
     try { sessionStorage.setItem("rp-loaded", "1"); } catch (e) {}
 
-    var SEGS = 24;
-    var segHtml = "";
-    for (var i = 0; i < SEGS; i++) segHtml += "<i></i>";
     var svg = function (cls) {
       return '<svg class="' + cls + '" viewBox="' + LOGO_VB + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_PATH + '"/></svg>';
     };
@@ -173,22 +170,17 @@
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-label", "Loading");
     overlay.innerHTML =
-      '<div class="ld__lines"></div>' +
-      '<i class="ld__c ld__c--tl"></i><i class="ld__c ld__c--tr"></i><i class="ld__c ld__c--bl"></i><i class="ld__c ld__c--br"></i>' +
-      '<div class="ld__row ld__row--top"><span>R.D / Portfolio</span><span>V3.4 — 2026</span></div>' +
-      '<div class="ld__logo">' + svg("ld__ghost") + svg("ld__mark") + '<span class="ld__scan"></span></div>' +
-      '<div class="ld__row ld__row--bottom"><span class="ld__status">Booting</span><span class="ld__bar">' + segHtml + '</span><span class="ld__pct">000%</span></div>';
+      '<div class="ld__stack">' +
+        '<div class="ld__logo">' + svg("ld__ghost") + svg("ld__mark") + '</div>' +
+        '<span class="ld__pct">000</span>' +
+      '</div>';
     document.body.appendChild(overlay);
     doc.classList.add("ld-ready"); // overlay is in place; hide the pre-JS cover
 
     var mark = overlay.querySelector(".ld__mark");
-    var scan = overlay.querySelector(".ld__scan");
-    var statusEl = overlay.querySelector(".ld__status");
     var pctEl = overlay.querySelector(".ld__pct");
-    var segs = overlay.querySelectorAll(".ld__bar i");
-    var STATUS = [[0, "Booting"], [22, "Loading type"], [48, "Loading work"], [78, "Rendering"], [100, "Ready"]];
-    var STEPS = 14;                 // blocky wipe: the mark appears in 14 horizontal slices
-    var DURATION = 1700;
+    var STEPS = 10;                 // the mark appears in 10 horizontal slices
+    var DURATION = 1400;
     var loaded = document.readyState === "complete";
     if (!loaded) window.addEventListener("load", function () { loaded = true; });
 
@@ -198,25 +190,20 @@
     function paint(p) {
       var snap = Math.min(100, Math.ceil(p / (100 / STEPS)) * (100 / STEPS));
       mark.style.clipPath = "inset(0 0 " + (100 - snap) + "% 0)";
-      scan.style.top = snap + "%";
-      scan.style.opacity = p >= 100 ? 0 : 1;
-      pctEl.textContent = String(Math.floor(p)).padStart(3, "0") + "%";
-      var lit = Math.round((p / 100) * SEGS);
-      for (var i = 0; i < SEGS; i++) segs[i].className = i < lit ? "on" : "";
-      for (var k = STATUS.length - 1; k >= 0; k--) { if (p >= STATUS[k][0]) { statusEl.textContent = STATUS[k][1]; break; } }
+      pctEl.textContent = String(Math.floor(p)).padStart(3, "0");
     }
 
     function finish() {
       if (finished) return;
       finished = true;
       paint(100);
-      overlay.classList.add("is-ready");           // mark flashes to the accent blue
+      overlay.classList.add("is-ready");
       setTimeout(function () {
         doc.classList.remove("is-loading", "ld-ready");
-        overlay.classList.add("is-out");           // stepped wipe upwards
+        overlay.classList.add("is-out");           // soft fade
         done();
-        setTimeout(function () { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 900);
-      }, 320);
+        setTimeout(function () { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 700);
+      }, 260);
     }
 
     function frame(now) {
