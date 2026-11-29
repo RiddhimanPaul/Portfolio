@@ -13,7 +13,7 @@
   --text-strong: rgba(0, 0, 0, 0.9);  /* inline emphasis / links */
   --mono-text: rgba(96, 96, 96, 0.96);
   --muted: rgba(0, 0, 0, 0.42);
-  --accent: #2240ed;
+  --accent: #0000ee;
   --tile: #ededed;
 
   /* Type */
@@ -312,7 +312,7 @@ a.block__media:hover { opacity: 0.6; }
   text-decoration: none;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.btn:hover { background: #1830c4; }
+.btn:hover { background: #0000c0; }
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 14px; height: 14px; }
 
