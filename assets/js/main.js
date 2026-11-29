@@ -18,7 +18,7 @@
      on the page. Scrolling or moving the mouse can't unlock it, and the lock
      resets on every page load. So the toggle says "click to enable" until the
      first click anywhere, then switches to "on". */
-  var wantSound = store("sound") !== "off";
+  var wantSound = true; // always on: clicks play once the browser allows audio
   var ctx = null;
   var noiseBuf = null;
   var paint = function () {};
@@ -70,30 +70,6 @@
     g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.016);
     o.connect(g2); g2.connect(ctx.destination);
     o.start(now); o.stop(now + 0.02);
-  }
-
-  /* Sound toggle in the top bar */
-  var bar = document.querySelector(".topbar");
-  if (bar && !document.querySelector(".sound")) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "sound";
-    paint = function () {
-      var running = ctx && ctx.state === "running";
-      btn.textContent = !wantSound ? "Sound: off" : running ? "Sound: on" : "Sound: click anywhere to enable";
-      btn.setAttribute("aria-pressed", wantSound ? "true" : "false");
-    };
-    btn.addEventListener("click", function () {
-      wantSound = !wantSound;
-      store("sound", wantSound ? "on" : "off");
-      if (wantSound) {
-        var c = ensureCtx();
-        if (c) c.resume().then(function () { paint(); tick(); }, paint);
-      }
-      paint();
-    });
-    paint();
-    bar.insertBefore(btn, bar.firstChild);
   }
 
   /* ---- Word-by-word blur reveal (mirrors the Framer text effect) -------- */
@@ -339,6 +315,123 @@
     var initial = location.hash.replace("#", "");
     var valid = Array.prototype.some.call(filterBtns, function (b) { return b.getAttribute("data-filter") === initial; });
     apply(valid ? initial : "all");
+  }
+
+  /* ---- Album previews (About) ----------------------------------------- */
+  /* Clicking a cover plays Apple's official 30-second preview of one track.
+     The preview URL is looked up in the visitor's browser through the public
+     iTunes Search API (JSONP, no key needed). If nothing is found, the album
+     opens on Spotify instead. Only one preview plays at a time. */
+  var albums = document.querySelectorAll(".album[data-track]");
+  if (albums.length) {
+    var audio = new Audio();
+    audio.preload = "none";
+    audio.volume = 0.85;
+    var current = null;
+    var cache = {};
+
+    var fmt = function (t) { t = Math.max(0, Math.floor(t)); return "0:" + String(t).padStart(2, "0"); };
+    var norm = function (x) { return (x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+
+    var jsonp = function (url, cb) {
+      var name = "__itunes" + Math.random().toString(36).slice(2);
+      var script = document.createElement("script");
+      var done = false;
+      var finish = function (data) {
+        if (done) return;
+        done = true;
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        cb(data);
+      };
+      window[name] = finish;
+      script.onerror = function () { finish(null); };
+      setTimeout(function () { finish(null); }, 6000);
+      script.src = url + "&callback=" + name;
+      document.head.appendChild(script);
+    };
+
+    var findPreview = function (el, cb) {
+      var key = el.dataset.track + "|" + el.dataset.artist;
+      if (cache[key] !== undefined) { cb(cache[key]); return; }
+      var countries = (el.dataset.countries || "US").split(",");
+      var want = norm(el.dataset.track), artist = norm(el.dataset.artist);
+      var tryNext = function (i) {
+        if (i >= countries.length) { cache[key] = null; cb(null); return; }
+        var url = "https://itunes.apple.com/search?media=music&entity=song&limit=25&country=" + countries[i] +
+                  "&term=" + encodeURIComponent(el.dataset.artist + " " + el.dataset.track);
+        jsonp(url, function (data) {
+          var hit = null;
+          (data && data.results || []).some(function (r) {
+            var name = norm(r.trackName);
+            if (r.previewUrl && norm(r.artistName).indexOf(artist.split(" ")[0]) > -1 &&
+                (name === want || name.indexOf(want) === 0)) { hit = r.previewUrl; return true; }
+            return false;
+          });
+          if (hit) { cache[key] = hit; cb(hit); } else { tryNext(i + 1); }
+        });
+      };
+      tryNext(0);
+    };
+
+    var setState = function (el, state) {
+      el.classList.toggle("is-loading", state === "loading");
+      el.classList.toggle("is-playing", state === "playing");
+      var btn = el.querySelector(".album__cover");
+      var label = (state === "playing" ? "Pause" : "Play 30-second preview of") + " " + el.dataset.track + " by " + el.dataset.artist;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+      if (state === "idle") {
+        el.querySelector(".album__time").textContent = "";
+        el.querySelector(".album__progress").style.width = "0";
+      }
+    };
+
+    var stop = function () {
+      if (!current) return;
+      audio.pause();
+      setState(current, "idle");
+      current = null;
+    };
+
+    audio.addEventListener("timeupdate", function () {
+      if (!current) return;
+      var d = audio.duration || 30;
+      current.querySelector(".album__time").textContent = fmt(audio.currentTime) + " / " + fmt(d);
+      current.querySelector(".album__progress").style.width = Math.min(100, (audio.currentTime / d) * 100) + "%";
+    });
+    audio.addEventListener("ended", stop);
+
+    albums.forEach(function (el) {
+      el.querySelector(".album__cover").addEventListener("click", function () {
+        if (el.classList.contains("no-preview")) { window.open(el.dataset.fallback, "_blank", "noopener"); return; }
+        if (current === el) {                       // toggle pause / resume on the same album
+          if (audio.paused) { audio.play(); setState(el, "playing"); }
+          else { audio.pause(); el.classList.remove("is-playing"); el.querySelector(".album__cover").setAttribute("aria-pressed", "false"); }
+          return;
+        }
+        stop();
+        current = el;
+        setState(el, "loading");
+        findPreview(el, function (url) {
+          if (current !== el) return;               // another album was clicked meanwhile
+          if (!url) {                               // no preview: next click opens Spotify instead
+            setState(el, "idle");
+            current = null;
+            el.classList.add("no-preview");
+            el.querySelector(".album__song").textContent = "Listen on Spotify";
+            el.querySelector(".album__cover").setAttribute("aria-label", "Listen to " + el.dataset.track + " on Spotify");
+            return;
+          }
+          audio.src = url;
+          var p = audio.play();
+          if (p && p.then) {
+            p.then(function () { if (current === el) setState(el, "playing"); },
+                   function () { setState(el, "idle"); current = null; });
+          } else { setState(el, "playing"); }
+        });
+      });
+    });
   }
 
   /* ---- Footer year ------------------------------------------------------ */
