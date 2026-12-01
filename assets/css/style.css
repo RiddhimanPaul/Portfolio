@@ -635,7 +635,8 @@ a.block__media:hover { opacity: 0.6; }
   /* crosshair where each divider meets the gutter */
   .left::before,
   .block::after,
-  .exp-grid::after {
+  .exp-grid::after,
+  .cs-meta::after {
     content: "";
     position: absolute;
     left: -7px;
@@ -763,7 +764,7 @@ html.is-loading:not(.ld-ready)::before {
 
 
 /* hero + project facts */
-.cs-hero { margin: 0; background: var(--tile); border-bottom: 1px solid var(--line); }
+.cs-hero { margin: 0; background: var(--tile); }
 .cs-hero img { width: 100%; height: auto; }
 
 .cs-meta {
@@ -773,6 +774,20 @@ html.is-loading:not(.ld-ready)::before {
   margin: 0 0 50px;
   padding: 40px var(--pad-r) 56px var(--pad-l);
   border-bottom: 1px solid var(--line);
+}
+/* crop mark where the facts divider meets the left column, like the section dividers */
+.cs-meta { position: relative; }
+.cs-meta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 11px;
+  height: 20px;
+  opacity: 0.5;
+  background:
+    linear-gradient(#3e3e3e, #3e3e3e) 0 0 / 1.74px 20px no-repeat,
+    linear-gradient(#3e3e3e, #3e3e3e) 0 9.5px / 11px 1.74px no-repeat;
 }
 .cs-meta dt { margin-bottom: 8px; color: var(--ink-2); font-weight: 500; }
 .cs-meta dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
