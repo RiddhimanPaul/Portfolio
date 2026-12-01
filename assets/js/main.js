@@ -106,7 +106,23 @@
     });
   }
 
-  document.querySelectorAll(".reveal-words").forEach(splitWords);
+  /* First visit to a page in this session: words reveal, but the whole stagger
+     is capped (~0.5s) no matter how long the text is. Coming back to a page
+     you've already seen: no reveal, the text is simply there. */
+  var seenKey = "rp-seen:" + location.pathname;
+  var seenBefore = false;
+  try { seenBefore = sessionStorage.getItem(seenKey) === "1"; } catch (e) {}
+  try { sessionStorage.setItem(seenKey, "1"); } catch (e) {}
+  if (seenBefore || reduceMotion) {
+    doc.classList.add("no-intro");
+  } else {
+    document.querySelectorAll(".reveal-words").forEach(function (root) {
+      splitWords(root);
+      var words = root.querySelectorAll(".w");
+      var step = Math.min(12, 500 / Math.max(1, words.length)); // ms between words
+      root.style.setProperty("--step", step + "ms");
+    });
+  }
 
   /* ---- Page entrance: runs once the opening loader hands over ----------- */
   function boot() {
