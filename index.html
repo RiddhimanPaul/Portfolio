@@ -12,7 +12,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try{if(!sessionStorage.getItem("rp-loaded")||/[?&]loader\b/.test(location.search))document.documentElement.classList.add("is-loading")}catch(e){}</script>
 </head>
@@ -58,7 +60,7 @@
       <article class="block rise" data-tick>
         <div class="block__head"><span>[001]</span><h2>Fleetline</h2></div>
         <a class="block__media" href="work/fleetline/" aria-label="View Fleetline case study">
-          <img src="assets/img/fleetline.webp" width="1892" height="820" alt="Fleetline dispatcher dashboard showing active trips beside a live route map" loading="eager">
+          <img src="assets/img/fleetline.webp" fetchpriority="high" width="1892" height="820" alt="Fleetline dispatcher dashboard showing active trips beside a live route map" loading="eager">
         </a>
         <div class="block__foot">
           <p class="mono">A dispatcher intelligence system for mid-sized Indian logistics fleets, replacing scattered phone calls with institutional memory.</p>

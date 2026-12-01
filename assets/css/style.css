@@ -534,9 +534,6 @@ a.block__media:hover { opacity: 0.88; }
   transition-delay: calc(0.15s + var(--i, 0) * var(--step, 12ms));
 }
 .js .is-in .reveal-words .w { opacity: 1; filter: blur(0); transform: none; }
-/* returning to a page already seen this session: no entrance animation */
-.no-intro .fade,
-.no-intro .rise { opacity: 1 !important; transform: none !important; transition: none !important; }
 
 .js .fade { opacity: 0; transition: opacity 0.5s ease 0.1s; }
 .js .is-in .fade { opacity: 1; }

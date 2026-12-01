@@ -106,23 +106,14 @@
     });
   }
 
-  /* First visit to a page in this session: words reveal, but the whole stagger
-     is capped (~0.5s) no matter how long the text is. Coming back to a page
-     you've already seen: no reveal, the text is simply there. */
-  var seenKey = "rp-seen:" + location.pathname;
-  var seenBefore = false;
-  try { seenBefore = sessionStorage.getItem(seenKey) === "1"; } catch (e) {}
-  try { sessionStorage.setItem(seenKey, "1"); } catch (e) {}
-  if (seenBefore || reduceMotion) {
-    doc.classList.add("no-intro");
-  } else {
-    document.querySelectorAll(".reveal-words").forEach(function (root) {
-      splitWords(root);
-      var words = root.querySelectorAll(".w");
-      var step = Math.min(12, 500 / Math.max(1, words.length)); // ms between words
-      root.style.setProperty("--step", step + "ms");
-    });
-  }
+  /* Word reveal: every block finishes in about 1.5s (0.15s start + stagger + 0.4s fade),
+     however long the text is. */
+  document.querySelectorAll(".reveal-words").forEach(function (root) {
+    splitWords(root);
+    var words = root.querySelectorAll(".w");
+    var step = Math.min(40, 950 / Math.max(1, words.length)); // ms between words
+    root.style.setProperty("--step", step + "ms");
+  });
 
   /* ---- Page entrance: runs once the opening loader hands over ----------- */
   function boot() {
@@ -476,6 +467,21 @@
     window.addEventListener("resize", progUpdate);
     progUpdate();
   }
+
+  /* ---- Prefetch internal pages on hover/touch so navigation feels instant -- */
+  var prefetched = {};
+  function prefetch(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.origin !== location.origin || a.target === "_blank") return;
+    var url = a.href.split("#")[0];
+    if (!url || url === location.href.split("#")[0] || prefetched[url]) return;
+    prefetched[url] = true;
+    var l = document.createElement("link");
+    l.rel = "prefetch"; l.href = url;
+    document.head.appendChild(l);
+  }
+  document.addEventListener("pointerover", prefetch, { passive: true });
+  document.addEventListener("touchstart", prefetch, { passive: true });
 
   /* ---- Footer year ------------------------------------------------------ */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
