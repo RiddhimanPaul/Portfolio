@@ -876,7 +876,8 @@ html.is-loading:not(.ld-ready)::before {
   outline-offset: -1px;
 }
 .todo--block { display: block; max-width: 640px; padding: 14px 16px; }
-.cs-ph { background: none; }
-.cs-ph figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.cs-ph, .cs-shot { background: none; }
+.cs-shot img { display: block; width: 100%; height: auto; background: var(--tile); }
+.cs-ph figcaption, .cs-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .cs-list--prose { font-size: 16px; line-height: 1.5; gap: 12px; }
 .cs-list--nested { margin: 10px 0 0 18px; gap: 8px; }
