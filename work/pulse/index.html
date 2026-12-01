@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse — Case study — Riddhiman Paul</title>
+  <meta name="description" content="Pulse: a podcast app that bridges listeners and creators through in-episode polls, feedback tools and discussion prompts. A design sprint case study by Riddhiman Paul.">
+  <meta property="og:title" content="Pulse — Case study — Riddhiman Paul">
+  <meta property="og:image" content="../../assets/img/pulse/hero.webp">
+  <meta name="theme-color" content="#f8f8f8">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>try{if(!sessionStorage.getItem("rp-loaded")||/[?&]loader\b/.test(location.search))document.documentElement.classList.add("is-loading")}catch(e){}</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="mark" href="../../">Riddhiman Paul.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../" aria-current="page">Home</a>
+      <a href="../../about/">About</a>
+      <a href="../../experiments/">Experiments</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT — sticky -->
+    <aside class="left cs-left">
+      <div class="left__top">
+        <img class="cs-logo fade" src="../../assets/img/pulse/logo.svg" width="34" height="34" alt="Pulse logo">
+        <div class="cs-titlerow fade">
+          <h1 class="cs-name">Pulse.</h1>
+          <span class="cs-pct" data-progress aria-label="Reading progress">0%</span>
+        </div>
+        <p class="mono cs-lede reveal-words">A podcast app focused on bridging the gap between listeners and creators through in-episode polls, feedback tools, and discussion prompts, supported by a streamlined and accessible playback experience.</p>
+      </div>
+
+      <nav class="cs-nav fade" aria-label="Case study sections">
+        <div data-spy>
+          <a href="#overview"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Challenge</span></a>
+          <a href="#opportunity"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Solution</span></a>
+          <a href="#explorations"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Explorations</span></a>
+        </div>
+        <a href="#top"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Back to top</span></a>
+      </nav>
+    </aside>
+
+    <!-- RIGHT — scrolls -->
+    <main class="right cs" id="main">
+
+      <figure class="cs-hero">
+        <img src="../../assets/img/pulse/hero.webp" width="1730" height="600" alt="Four Pulse app screens: home feed, discussion thread, now playing and podcast library">
+      </figure>
+
+      <dl class="cs-meta">
+        <div><dt>Project timeline</dt><dd>17 – 20 Nov, 2025</dd></div>
+        <div><dt>Project type</dt><dd>Design Sprint</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd><dd>FigJam</dd><dd>Google Forms</dd></div>
+        <div><dt>My role</dt><dd>Product Designer</dd><dd>Research, Strategy, Execution</dd></div>
+      </dl>
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="block rise" id="overview" aria-labelledby="h-overview">
+        <div class="block__head"><span>[01]</span><h2>Overview</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-overview">Rethinking Podcast Listening</h3>
+          <div class="cs-prose">
+            <p>This project explores how podcast listening could feel less passive and more participatory.</p>
+            <p>Most podcast apps are built around playback; play, pause, skip, repeat. This project explores a different direction: what if podcast listening felt more like a conversation than consumption?</p>
+          </div>
+          <blockquote class="cs-quote">I led the research and product thinking, translating insights into a clear problem statement, MVP scope, and interaction strategy. I was also responsible for the information architecture, core UX flows, and UI design across the app.</blockquote>
+          <blockquote class="cs-quote">Given the short timeline, I intentionally limited the scope to test a single idea well, using in-episode polls and discussion prompts to introduce engagement as a behavior.</blockquote>
+        </div>
+      </section>
+
+      <!-- ===== CURRENT SPACE ===== -->
+      <section class="block rise" id="current-space" aria-labelledby="h-space">
+        <div class="block__head"><span>[02]</span><h2>Current space</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-space">The Current Podcast Landscape</h3>
+          <img class="cs-icons" src="../../assets/img/pulse/landscape.webp" width="1096" height="162" alt="App icons of Spotify, Apple Podcasts, Pocket Casts and Overcast" loading="lazy">
+          <div class="cs-prose">
+            <p>Podcast listening today is dominated by a few big players, each winning for very different reasons. While most people use mainstream apps for convenience, power users often migrate to niche platforms that offer deeper control. By benchmarking the platforms, I found the following key insights.</p>
+          </div>
+          <div class="cs-groups">
+            <div class="cs-group">
+              <p class="cs-label">Mainstream apps</p>
+              <p><span class="cs-strong">Spotify</span> is popular for its recommendation algorithm and discovery. Users rely on it to surface new podcasts without much effort, especially if they already use Spotify for music.</p>
+              <p><span class="cs-strong">Apple Podcasts</span> benefits heavily from the Apple ecosystem. It comes pre-installed, syncs well across devices, and feels familiar to iOS users.</p>
+            </div>
+            <div class="cs-group">
+              <p class="cs-label">Power-user favorites</p>
+              <p><span class="cs-strong">Pocket Casts</span> is loved for its clean UI, advanced playback controls, and features like silence trimming and episode archiving.</p>
+              <p><span class="cs-strong">Overcast</span> attracts users who care about audio control, smart speed, and a no-frills listening experience.</p>
+            </div>
+          </div>
+          <p class="cs-callout">While people love certain features of certain apps, <span class="hl">podcast listening… is completely passive.</span></p>
+        </div>
+      </section>
+
+      <!-- ===== RESEARCH ===== -->
+      <section class="block rise" id="research" aria-labelledby="h-research">
+        <div class="block__head"><span>[03]</span><h2>Research</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-research">Delving into research</h3>
+          <figure class="cs-fig">
+            <img src="../../assets/img/pulse/research.webp" width="1800" height="1519" alt="FigJam research board mapping survey responses, app analysis and behavioural insights" loading="lazy">
+          </figure>
+          <div class="cs-prose">
+            <p>Early research focused on understanding how people currently experience podcasts and where that experience breaks down. I combined secondary research, app analysis, and informal surveys to uncover behavioral gaps.</p>
+          </div>
+          <div class="cs-qa">
+            <div>
+              <h4>How do people experience podcasts today?</h4>
+              <p>Listeners consume podcasts passively, often while multitasking. Listening is treated as background activity, with little opportunity to react, respond, or reflect in the moment. This makes podcasts feel personal, but also isolating.</p>
+            </div>
+            <div>
+              <h4>Why don’t people engage today?</h4>
+              <p>Most podcast apps don’t support interaction during listening. Existing engagement happens outside the episode, on platforms like X, Reddit, or YouTube comments. This breaks context and creates friction between listening and responding.</p>
+            </div>
+            <div>
+              <h4>When do listeners want to engage?</h4>
+              <p>Engagement doesn’t happen constantly. It tends to occur at specific moments:</p>
+              <ul class="cs-list">
+                <li>when a strong opinion is shared</li>
+                <li>when a question is asked</li>
+                <li>when listeners feel represented or challenged</li>
+              </ul>
+            </div>
+            <div>
+              <h4>What is missing from the current experience?</h4>
+              <p>While users have no way to respond, react, or participate within the listening experience itself, they did not explicitly ask for interaction features. In fact, many were neutral or unsure when asked about engagement during listening.</p>
+            </div>
+          </div>
+          <p class="cs-link"><a class="btn" href="https://www.figma.com/board/a5QNsianIDsuv5GLnuoC05/UR-sem-5-PW?node-id=0-1&amp;t=nAgxWYIInESuFKQX-1" target="_blank" rel="noopener">Read research documentation
+            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg>
+          </a></p>
+        </div>
+      </section>
+
+      <!-- ===== STAKEHOLDERS ===== -->
+      <section class="block rise" id="stakeholders" aria-labelledby="h-stake">
+        <div class="block__head"><span>[04]</span><h2>Stakeholders</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-stake">Stakeholder pain points</h3>
+          <div class="cs-prose"><p>Looking closer, this space really comes down to three stakeholders.</p></div>
+          <div class="cs-cols3">
+            <div><h4>Audience</h4><p>Podcast listeners spend hours with content but have no simple way to react or feel involved while listening, making the experience feel isolated.</p></div>
+            <div><h4>Podcaster</h4><p>Creators lack immediate, in-context feedback, making it hard to understand what resonates with their audience beyond download numbers.</p></div>
+            <div><h4>Platforms</h4><p>Platforms struggle to differentiate beyond playback and discovery, with limited ways to foster deeper engagement or community around shows.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROBLEM ===== -->
+      <section class="block rise" id="problem" aria-labelledby="h-problem">
+        <div class="block__head"><span>[05]</span><h2>Problem</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-label" id="h-problem">Core problem statement</h3>
+          <p class="cs-statement">Podcast listening today is designed as a one-way experience, leaving both listeners and creators disconnected during the moments that matter most.</p>
+        </div>
+        <figure class="cs-bleed">
+          <img src="../../assets/img/pulse/problem.webp" width="1349" height="626" alt="A man listening to headphones in a crowd, absorbed and disconnected from the people around him" loading="lazy">
+        </figure>
+      </section>
+
+      <!-- ===== OPPORTUNITY ===== -->
+      <section class="block rise" id="opportunity" aria-labelledby="h-opp">
+        <div class="block__head"><span>[06]</span><h2>Opportunity</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-opp">How can we build something great?</h3>
+          <div class="cs-prose">
+            <p>Podcast listening is often done while multitasking: walking, commuting, working, or resting. Any solution that required too much attention would immediately break the experience people already value. This led me to ask a different set of questions:</p>
+          </div>
+          <blockquote class="cs-quote">“What if podcast listening didn’t have to be one-way?”</blockquote>
+          <blockquote class="cs-quote">“What if listeners could influence what comes next?”</blockquote>
+          <blockquote class="cs-quote">“What is the smallest possible action a listener could take while still feeling involved?”</blockquote>
+        </div>
+      </section>
+
+      <!-- ===== APPROACH ===== -->
+      <section class="block rise" id="approach" aria-labelledby="h-approach">
+        <div class="block__head"><span>[07]</span><h2>Approach</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-approach">Scoping down</h3>
+          <div class="cs-prose">
+            <p>From earlier competitive study, I noticed that users consistently valued specific features across different podcast apps. Rather than reinventing everything, I narrowed the scope and grouped these patterns into three core categories.</p>
+          </div>
+          <div class="cs-cols3 cs-moscow">
+            <div>
+              <h4>Must have</h4>
+              <ul class="cs-list">
+                <li>Resume listening and accurate playback memory</li>
+                <li>Basic listening history and progress tracking</li>
+                <li>Core playback controls including skip, speed, and seek</li>
+              </ul>
+              <p class="cs-note">Non-negotiable features essential for the product to function and the release to be viable.</p>
+            </div>
+            <div>
+              <h4>Should have</h4>
+              <ul class="cs-list">
+                <li>Episode organization through folders or simple grouping</li>
+                <li>Silence trimming and intro or outro skipping</li>
+                <li>Personalized recommendations based on listening habits</li>
+                <li>Quick discovery through categories and smart surfacing</li>
+              </ul>
+              <p class="cs-note">Important features that add significant value but aren’t critical for immediate success.</p>
+            </div>
+            <div class="is-core">
+              <h4>Could have <span class="cs-tag">Core differentiator</span></h4>
+              <ul class="cs-list">
+                <li>In-episode polls</li>
+                <li>Episode discussion prompts</li>
+                <li>Feedback and ideas from listeners</li>
+              </ul>
+              <p class="cs-note">Although treated as experimental and validated through concept testing, this category represents the core differentiator of the product.</p>
+            </div>
+          </div>
+          <p class="cs-footnote">* Not every popular feature was treated as essential. I intentionally deprioritized power-user optimizations unless they supported the core listening experience.</p>
+        </div>
+      </section>
+
+      <!-- ===== EXPLORATIONS ===== -->
+      <section class="block rise" id="explorations" aria-labelledby="h-explore">
+        <div class="block__head"><span>[08]</span><h2>Explorations</h2></div>
+        <div class="cs-body">
+          <h3 class="cs-title" id="h-explore">Two layers of navigation</h3>
+          <div class="cs-prose">
+            <p>After a few explorations, I realized the app needed two layers of navigation serving different purposes.</p>
+            <p>The primary navigation (Home, Library, Discover) supports discovery and quick access without pulling attention away. Inside the player screen, a secondary navigation layer surfaces listening-specific actions like playback controls, timestamps, annotations, and queue.</p>
+          </div>
+          <figure class="cs-fig">
+            <img src="../../assets/img/pulse/navigation.webp" width="1730" height="666" alt="Primary bottom navigation beside the player’s secondary navigation bar" loading="lazy">
+          </figure>
+
+          <div class="cs-row">
+            <figure><img src="../../assets/img/pulse/home.webp" width="901" height="889" alt="Pulse home screen with Up Next, plus the Spotlight and Categories view" loading="lazy"></figure>
+            <p>The home screen is built around continuity. I prioritized Resume Listening and Up Next so users can jump back in instantly, while discovery stays lightweight through a single Spotlight pick and categories.</p>
+          </div>
+
+          <div class="cs-row cs-row--flip">
+            <figure><img src="../../assets/img/pulse/library.webp" width="895" height="886" alt="Library screens showing resume listening, folders and a filter menu" loading="lazy"></figure>
+            <p>I treated the Library as a place for intent, not discovery. This is where users come back to continue, manage, and revisit content they already care about.</p>
+          </div>
+
+          <div class="cs-prose cs-gap">
+            <p>Rather than overwhelming the core experience, I deliberately surfaced advanced controls like custom speed, silence trimming, and volume boost as optional tools for power users who need deeper control or accessibility support.</p>
+          </div>
+          <div class="cs-pair">
+            <figure><img src="../../assets/img/pulse/library-2.webp" width="895" height="885" alt="Now playing screen and the in-episode transcript view" loading="lazy"></figure>
+            <figure><img src="../../assets/img/pulse/player-tools.webp" width="890" height="879" alt="Live session player and playback settings with speed, trim silence and volume boost" loading="lazy"></figure>
+          </div>
+
+          <figure class="cs-fig cs-gap">
+            <img src="../../assets/img/pulse/polls.webp" width="1422" height="905" alt="In-episode creator poll and the separate episode discussion thread" loading="lazy">
+          </figure>
+          <blockquote class="cs-quote">I treated interaction as optional, not mandatory, knowing most listeners are hands-free while listening.</blockquote>
+          <div class="cs-prose">
+            <p>Creator polls are lightweight and time-aware, allowing listeners to respond when it’s convenient, not disruptive. Discussions are separated from playback to avoid interrupting passive listening, while still giving engaged users a clear place to respond.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-end">
+        <a class="btn" href="../../">Back to all work
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <footer class="footer">
+        <span aria-hidden="true">✳︎</span>
+        <span>Designed by Riddhiman, 2026 // V3.4</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

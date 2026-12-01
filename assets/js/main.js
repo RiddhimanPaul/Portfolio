@@ -442,6 +442,25 @@
     });
   }
 
+  /* ---- Reading progress (case studies) --------------------------------- */
+  var progEls = document.querySelectorAll("[data-progress]");
+  if (progEls.length) {
+    var progBusy = false;
+    var progUpdate = function () {
+      progBusy = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))) : 0;
+      progEls.forEach(function (el) { el.textContent = p + "%"; });
+    };
+    window.addEventListener("scroll", function () {
+      if (progBusy) return;
+      progBusy = true;
+      requestAnimationFrame(progUpdate);
+    }, { passive: true });
+    window.addEventListener("resize", progUpdate);
+    progUpdate();
+  }
+
   /* ---- Footer year ------------------------------------------------------ */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
