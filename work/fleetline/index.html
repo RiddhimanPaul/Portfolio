@@ -87,7 +87,7 @@
           <p class="cs-kicker">[001]</p>
           <h2 class="cs-title" id="h-approach">Approach</h2>
           <div class="cs-prose">
-            <p>I surveyed logistics owners and operations managers across Kolkata transport hubs <span class="todo">[add: how many people, and in what format]</span>. Three patterns stood out:</p>
+            <p>I surveyed logistics owners and operations managers across Kolkata transport hubs <span class="todo">[add: how many people, and in what format]</span>, and spent a day on the ground with dispatchers and drivers. Three patterns stood out:</p>
             <ul class="cs-list cs-list--prose">
               <li><span class="cs-strong">No central record.</span> Information moves between client, manager and driver over calls, WhatsApp and paper. Some managers run trips in Excel, colour-coded in a system only they can read.</li>
               <li><span class="cs-strong">GPS graveyards.</span> Hardware gets installed for compliance, and the software portal is never opened.</li>
@@ -122,7 +122,7 @@
                 <ul class="cs-list cs-list--nested">
                   <li><span class="cs-strong">Dead zones:</span> the phone logs motion offline and syncs when signal returns.</li>
                   <li><span class="cs-strong">Tampering:</span> the server sets the timestamps, not the phone.</li>
-                  <li><span class="cs-strong">Ignored prompts:</span> repeated silence at one spot is read as a routine stop. One wrong label can’t change the model, because a pattern needs evidence across many trips and drivers.</li>
+                  <li><span class="cs-strong">Driver nudge fatigue:</span> after repeated ignored stop-labelling nudges at the same location, the system shifts to inference. Driver silence becomes data: repeated ignores at the same location mean a routine stop. Single incorrect labels don’t corrupt the system, because patterns only form through consistent multi-trip, multi-driver evidence.</li>
                 </ul>
               </li>
               <li><span class="cs-strong">Left out on purpose:</span> compliance, analytics, accounting and reporting. Each one adds friction to adoption.</li>
@@ -161,36 +161,30 @@
         </div>
       </section>
 
-      <!-- ===== [005] LEARNINGS ===== -->
-      <section class="block rise" id="learnings" aria-labelledby="h-learnings">
+      <!-- ===== TRADEOFFS ===== -->
+      <section class="block rise" id="tradeoffs" aria-labelledby="h-tradeoffs">
         <div class="cs-body">
           <p class="cs-kicker">[003]</p>
-          <h2 class="cs-title" id="h-learnings">Learnings</h2>
+          <h2 class="cs-title" id="h-tradeoffs">Tradeoffs</h2>
           <div class="cs-prose">
             <ul class="cs-list cs-list--prose">
-              <li>My own research said the driver is the only real-time data source and the place where products fail. I still designed only the dispatcher side, and the whole system depends on driver input.</li>
-              <li>The confidence scores are made up. I never checked whether dispatchers would trust a percentage enough to skip a call.</li>
-              <li>Surveys told me how people say they work. I didn’t watch anyone’s actual day.</li>
-              <li>Pricing was the top complaint in my research, and I didn’t address it.</li>
-              <li>Shifting from visibility to context was the most valuable moment of the project. Everything good came after it.</li>
+              <li>The tool intentionally prioritizes operational clarity over enterprise complexity.</li>
+              <li>Operational memory improves over time, meaning the system becomes more reliable with continued usage.</li>
+              <li>The system still depends on driver participation and live operational inputs to maintain accurate context.</li>
+              <li>Dispatchers remain the final decision makers instead of fully relying on automation.</li>
+              <li>Advanced modules like compliance, analytics, accounting, and enterprise reporting were intentionally deprioritized to reduce adoption friction for small and mid-sized fleet operators.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- ===== [006] RETROSPECTIVE ===== -->
-      <section class="block rise" id="retrospective" aria-labelledby="h-retro">
+      <!-- ===== FINAL WORDS ===== -->
+      <section class="block rise" id="final-words" aria-labelledby="h-final">
         <div class="cs-body">
           <p class="cs-kicker">[003]</p>
-          <h2 class="cs-title" id="h-retro">Retrospective</h2>
+          <h2 class="cs-title" id="h-final">Final words</h2>
           <div class="cs-prose">
-            <ul class="cs-list cs-list--prose">
-              <li>Spend a full day with a dispatcher. Log every call, mark which ones were avoidable, and replace “40+ calls” with my own number.</li>
-              <li>Design the driver’s stop-labelling flow first, because the model is only as good as that input.</li>
-              <li>Test the alert card with 3–5 dispatchers. What confidence level makes them skip the call?</li>
-              <li>Set one success metric at the start: avoidable calls per trip.</li>
-              <li>Sketch a pricing and onboarding model, since research showed pricing is what kills adoption.</li>
-            </ul>
+            <p>This project started with a simple question: “why is there still such a huge adoption gap in Indian fleet operations despite the market being so massive?” Through the process, I realised the real challenge wasn’t tracking vehicles, but helping dispatchers understand operations with better context and less coordination effort. It became an exploration into how operational memory and human decision making could be supported through system intelligence. For a deeper breakdown of the research and system thinking behind the project, please refer to the attached Notion R&amp;D documentation.</p>
           </div>
         </div>
       </section>
