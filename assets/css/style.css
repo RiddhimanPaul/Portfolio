@@ -790,7 +790,7 @@ html.is-loading:not(.ld-ready)::before {
     linear-gradient(#3e3e3e, #3e3e3e) 0 9.5px / 11px 1.74px no-repeat;
 }
 .cs-meta dt { margin-bottom: 8px; color: var(--ink-2); font-weight: 500; }
-.cs-meta dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
+.cs-meta dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text); }
 
 /* section body */
 .cs-body { display: flex; flex-direction: column; gap: 28px; padding: 0 var(--pad-r) 0 var(--pad-l); }
