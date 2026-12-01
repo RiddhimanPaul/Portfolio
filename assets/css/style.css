@@ -586,7 +586,7 @@ a.block__media:hover { opacity: 0.88; }
     left: var(--gut);
     width: 1px;
     background: var(--line);
-    z-index: 5;
+    z-index: 21; /* runs over the bottom nav: rule + gutter cross */
     pointer-events: none;
   }
   body { padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
@@ -596,11 +596,11 @@ a.block__media:hover { opacity: 0.88; }
     position: fixed;
     top: auto;
     bottom: 0;
-    left: var(--gut);
+    left: 0;
     right: 0;
     z-index: 20;
     height: calc(56px + env(safe-area-inset-bottom));
-    padding: 0 0 env(safe-area-inset-bottom);
+    padding: 0 0 env(safe-area-inset-bottom) var(--gut);
     border-bottom: 0;
     border-top: 1px solid var(--line);
     justify-content: center;
