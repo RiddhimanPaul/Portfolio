@@ -33,3 +33,10 @@ Then open http://localhost:8000
 
 Any static host works: drag the folder onto Netlify Drop, import the repo on Vercel,
 or enable GitHub Pages (root of `main`).
+
+## Cache busting
+`/assets` is cached by browsers, so pages link `style.css?v=…` and `main.js?v=…`.
+After editing either file, refresh the stamps:
+
+    c=$(sha1sum assets/css/style.css | cut -c1-8); j=$(sha1sum assets/js/main.js | cut -c1-8)
+    for f in index.html */index.html work/*/index.html; do sed -i -E "s#(style\.css)(\?v=[0-9a-f]+)?\"#\1?v=$c\"#; s#(main\.js)(\?v=[0-9a-f]+)?\"#\1?v=$j\"#" "$f"; done
