@@ -31,22 +31,28 @@
     <!-- LEFT — sticky -->
     <aside class="left cs-left">
       <div class="left__top">
-        <img class="cs-logo fade" src="../../assets/img/pulse/logo.svg" width="34" height="34" alt="Pulse logo">
+        <nav class="crumbs fade" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true">//</span><a href="./" aria-current="page">CS001_Pulse</a>
+        </nav>
         <div class="cs-titlerow fade">
-          <h1 class="cs-name">Pulse.</h1>
+          <h1 class="cs-name">Pulse</h1>
           <span class="cs-pct" data-progress aria-label="Reading progress">0%</span>
         </div>
-        <p class="mono cs-lede reveal-words">A podcast app focused on bridging the gap between listeners and creators through in-episode polls, feedback tools, and discussion prompts, supported by a streamlined and accessible playback experience.</p>
-      </div>
+        <p class="cs-lede reveal-words">A podcast app focused on bridging the gap between listeners and creators through in-episode polls, feedback tools, and discussion prompts, supported by a streamlined and accessible playback experience.</p>
 
-      <nav class="cs-nav fade" aria-label="Case study sections">
-        <div data-spy>
-          <a href="#overview"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Challenge</span></a>
-          <a href="#opportunity"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Solution</span></a>
-          <a href="#explorations"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Explorations</span></a>
-        </div>
-        <a href="#top"><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><span class="t">Back to top</span></a>
-      </nav>
+        <nav class="cs-nav fade" aria-label="Case study sections">
+          <div data-spy>
+            <a href="#overview"><span class="t">Challenge</span><span class="n">[001]</span></a>
+            <a href="#opportunity"><span class="t">Solution</span><span class="n">[002]</span></a>
+            <a href="#explorations"><span class="t">Explorations</span><span class="n">[003]</span></a>
+          </div>
+          <a href="#top"><span class="t">Back to top</span><span class="n">[↑]</span></a>
+        </nav>
+      </div>
+      <div class="contact reveal-words">
+        <p><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><a class="lnk" href="mailto:riddhimanpaul.ux@gmail.com">riddhimanpaul.ux@gmail.com</a></p>
+        <p><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><a class="lnk" href="https://www.linkedin.com/in/riddhiman-paul-681387343/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
     </aside>
 
     <!-- RIGHT — scrolls -->
@@ -65,8 +71,8 @@
 
       <!-- ===== OVERVIEW ===== -->
       <section class="block rise" id="overview" aria-labelledby="h-overview">
-        <div class="block__head"><span>[01]</span><h2>Overview</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Overview</p>
           <h3 class="cs-title" id="h-overview">Rethinking Podcast Listening</h3>
           <div class="cs-prose">
             <p>This project explores how podcast listening could feel less passive and more participatory.</p>
@@ -79,8 +85,8 @@
 
       <!-- ===== CURRENT SPACE ===== -->
       <section class="block rise" id="current-space" aria-labelledby="h-space">
-        <div class="block__head"><span>[02]</span><h2>Current space</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Current space</p>
           <h3 class="cs-title" id="h-space">The Current Podcast Landscape</h3>
           <img class="cs-icons" src="../../assets/img/pulse/landscape.webp" width="1096" height="162" alt="App icons of Spotify, Apple Podcasts, Pocket Casts and Overcast" loading="lazy">
           <div class="cs-prose">
@@ -104,8 +110,8 @@
 
       <!-- ===== RESEARCH ===== -->
       <section class="block rise" id="research" aria-labelledby="h-research">
-        <div class="block__head"><span>[03]</span><h2>Research</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Research</p>
           <h3 class="cs-title" id="h-research">Delving into research</h3>
           <figure class="cs-fig">
             <img src="../../assets/img/pulse/research.webp" width="1800" height="1519" alt="FigJam research board mapping survey responses, app analysis and behavioural insights" loading="lazy">
@@ -144,8 +150,8 @@
 
       <!-- ===== STAKEHOLDERS ===== -->
       <section class="block rise" id="stakeholders" aria-labelledby="h-stake">
-        <div class="block__head"><span>[04]</span><h2>Stakeholders</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Stakeholders</p>
           <h3 class="cs-title" id="h-stake">Stakeholder pain points</h3>
           <div class="cs-prose"><p>Looking closer, this space really comes down to three stakeholders.</p></div>
           <div class="cs-cols3">
@@ -158,10 +164,9 @@
 
       <!-- ===== PROBLEM ===== -->
       <section class="block rise" id="problem" aria-labelledby="h-problem">
-        <div class="block__head"><span>[05]</span><h2>Problem</h2></div>
         <div class="cs-body">
-          <h3 class="cs-label" id="h-problem">Core problem statement</h3>
-          <p class="cs-statement">Podcast listening today is designed as a one-way experience, leaving both listeners and creators disconnected during the moments that matter most.</p>
+          <p class="cs-kicker">Problem</p>
+          <h3 class="cs-title cs-statement" id="h-problem">Podcast listening today is designed as a one-way experience, leaving both listeners and creators disconnected during the moments that matter most.</h3>
         </div>
         <figure class="cs-bleed">
           <img src="../../assets/img/pulse/problem.webp" width="1349" height="626" alt="A man listening to headphones in a crowd, absorbed and disconnected from the people around him" loading="lazy">
@@ -170,8 +175,8 @@
 
       <!-- ===== OPPORTUNITY ===== -->
       <section class="block rise" id="opportunity" aria-labelledby="h-opp">
-        <div class="block__head"><span>[06]</span><h2>Opportunity</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Opportunity</p>
           <h3 class="cs-title" id="h-opp">How can we build something great?</h3>
           <div class="cs-prose">
             <p>Podcast listening is often done while multitasking: walking, commuting, working, or resting. Any solution that required too much attention would immediately break the experience people already value. This led me to ask a different set of questions:</p>
@@ -184,8 +189,8 @@
 
       <!-- ===== APPROACH ===== -->
       <section class="block rise" id="approach" aria-labelledby="h-approach">
-        <div class="block__head"><span>[07]</span><h2>Approach</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Approach</p>
           <h3 class="cs-title" id="h-approach">Scoping down</h3>
           <div class="cs-prose">
             <p>From earlier competitive study, I noticed that users consistently valued specific features across different podcast apps. Rather than reinventing everything, I narrowed the scope and grouped these patterns into three core categories.</p>
@@ -226,8 +231,8 @@
 
       <!-- ===== EXPLORATIONS ===== -->
       <section class="block rise" id="explorations" aria-labelledby="h-explore">
-        <div class="block__head"><span>[08]</span><h2>Explorations</h2></div>
         <div class="cs-body">
+          <p class="cs-kicker">Explorations</p>
           <h3 class="cs-title" id="h-explore">Two layers of navigation</h3>
           <div class="cs-prose">
             <p>After a few explorations, I realized the app needed two layers of navigation serving different purposes.</p>
