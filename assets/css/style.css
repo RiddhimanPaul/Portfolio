@@ -863,3 +863,20 @@ html.is-loading:not(.ld-ready)::before {
   .cs-row--flip figure { order: 0; }
   .cs-end { padding: 40px 16px 0; }
 }
+
+/* Case study: visible content placeholders */
+.todo {
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--accent);
+  background: rgba(0, 0, 238, 0.07);
+  outline: 1px dashed rgba(0, 0, 238, 0.45);
+  outline-offset: -1px;
+}
+.todo--block { display: block; max-width: 640px; padding: 14px 16px; }
+.cs-ph { background: none; }
+.cs-ph figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.cs-list--prose { font-size: 16px; line-height: 1.5; gap: 12px; }
+.cs-list--nested { margin: 10px 0 0 18px; gap: 8px; }

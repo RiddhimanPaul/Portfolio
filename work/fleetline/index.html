@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleetline — Case study — Riddhiman Paul</title>
+  <meta name="description" content="Fleetline: a dispatcher intelligence system for mid-sized Indian logistics fleets, replacing phone calls with institutional memory. A case study by Riddhiman Paul.">
+  <meta property="og:title" content="Fleetline — Case study — Riddhiman Paul">
+  <meta property="og:image" content="../../assets/img/fleetline.webp">
+  <meta name="theme-color" content="#f8f8f8">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>try{if(!sessionStorage.getItem("rp-loaded")||/[?&]loader\b/.test(location.search))document.documentElement.classList.add("is-loading")}catch(e){}</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="mark" href="../../">Riddhiman Paul.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../" aria-current="page">Home</a>
+      <a href="../../about/">About</a>
+      <a href="../../experiments/">Experiments</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT — sticky -->
+    <aside class="left cs-left">
+      <div class="left__top">
+        <nav class="crumbs fade" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true">//</span><a href="./" aria-current="page">Fleetline</a>
+        </nav>
+        <div class="cs-titlerow fade">
+          <h1 class="name" data-text="Fleetline">Fleetline</h1>
+          <span class="cs-pct" data-progress aria-label="Reading progress">0%</span>
+        </div>
+        <div class="prose reveal-words"><p>A dispatcher intelligence system for mid-sized Indian logistics fleets, replacing phone calls with institutional memory.</p></div>
+
+        <nav class="index cs-index fade" aria-label="Case study sections">
+          <div data-spy>
+            <a href="#problem"><span>Problem</span><span class="count">[001]</span></a>
+            <a href="#approach"><span>Approach</span><span class="count">[002]</span></a>
+            <a href="#process"><span>Process</span><span class="count">[003]</span></a>
+            <a href="#outcome"><span>Outcome</span><span class="count">[004]</span></a>
+            <a href="#learnings"><span>Learnings</span><span class="count">[005]</span></a>
+            <a href="#retrospective"><span>Retrospective</span><span class="count">[006]</span></a>
+            <a href="#research"><span>Research</span><span class="count">↗</span></a>
+          </div>
+          <a href="#top"><span>Back to top</span><span class="count">[↑]</span></a>
+        </nav>
+      </div>
+      <div class="contact reveal-words">
+        <p><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><a class="lnk" href="mailto:riddhimanpaul.ux@gmail.com">riddhimanpaul.ux@gmail.com</a></p>
+        <p><svg class="arr" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg><a class="lnk" href="https://www.linkedin.com/in/riddhiman-paul-681387343/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+    </aside>
+
+    <!-- RIGHT — scrolls -->
+    <main class="right cs" id="main">
+
+      <figure class="cs-hero">
+        <img src="../../assets/img/fleetline.webp" width="1892" height="820" alt="Fleetline dispatcher dashboard showing active trips beside a live route map">
+      </figure>
+
+      <dl class="cs-meta">
+        <div><dt>Project timeline</dt><dd><span class="todo">[add: timeline]</span></dd></div>
+        <div><dt>Project type</dt><dd><span class="todo">[add: project type]</span></dd></div>
+        <div><dt>Tools</dt><dd><span class="todo">[add: tools]</span></dd></div>
+        <div><dt>My role</dt><dd><span class="todo">[add: role]</span></dd></div>
+      </dl>
+
+      <!-- ===== [001] PROBLEM ===== -->
+      <section class="block rise" id="problem" aria-labelledby="h-problem">
+        <div class="cs-body">
+          <p class="cs-kicker">[001]</p>
+          <h2 class="cs-title" id="h-problem">Problem</h2>
+          <div class="cs-prose">
+            <p>Fleet operations in India still run on phone calls, WhatsApp and memory. A dispatcher makes 40+ calls a day, and most of them are avoidable <span class="todo">[add: source, or say it’s from your surveys]</span>. As fleets grow, visibility breaks down, and dispatchers spend more time chasing updates than running operations.</p>
+            <p>The market is ₹243.8B with roughly 5% software adoption <span class="todo">[add: source]</span>. I focused on small (5–25 vehicles) and mid-sized (25–150) operators, where operations are growing fastest but coordination is still manual. Enterprise fleets (150+) already have ERPs and control rooms.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== [002] APPROACH ===== -->
+      <section class="block rise" id="approach" aria-labelledby="h-approach">
+        <div class="cs-body">
+          <p class="cs-kicker">[002]</p>
+          <h2 class="cs-title" id="h-approach">Approach</h2>
+          <div class="cs-prose">
+            <p>I surveyed logistics owners and operations managers across Kolkata transport hubs <span class="todo">[add: how many people, and in what format]</span>. Three patterns stood out:</p>
+            <ul class="cs-list cs-list--prose">
+              <li><span class="cs-strong">No central record.</span> Information moves between client, manager and driver over calls, WhatsApp and paper. Some managers run trips in Excel, colour-coded in a system only they can read.</li>
+              <li><span class="cs-strong">GPS graveyards.</span> Hardware gets installed for compliance, and the software portal is never opened.</li>
+              <li><span class="cs-strong">Software built for someone else.</span> Existing tools cost $30–50 per vehicle per month before hardware, need 3-year contracts, have no Hindi interface and don’t support AIS-140. Driver apps are an afterthought, even though drivers are the only real-time data source.</li>
+            </ul>
+            <p>Then the problem changed shape. It wasn’t visibility, it was context. A dispatcher sees a truck stop but can’t tell whether it’s traffic, unloading, a breakdown or a routine halt. GPS shows movement, never the reason, so the calls start.</p>
+          </div>
+          <blockquote class="cs-quote">That led to a new question: what if that operational knowledge lived in the system, not in people’s heads?</blockquote>
+        </div>
+      </section>
+
+      <!-- ===== [003] PROCESS ===== -->
+      <section class="block rise" id="process" aria-labelledby="h-process">
+        <div class="cs-body">
+          <p class="cs-kicker">[003]</p>
+          <h2 class="cs-title" id="h-process">Process</h2>
+          <div class="cs-prose">
+            <ul class="cs-list cs-list--prose">
+              <li>How might we reduce how much fleets depend on calls to coordinate, give dispatchers context instead of raw tracking data, and stay easy to adopt for small operators?</li>
+              <li><span class="cs-strong">Scope.</span> I didn’t rebuild an enterprise platform. I picked three things: a live board, contextual alerts, and an inference model behind them.</li>
+              <li><span class="cs-strong">Information architecture.</span> I mapped the dispatcher dashboard: live board, trips, drivers and vehicles, alerts. → FigJam <span class="todo">[add: link]</span></li>
+            </ul>
+          </div>
+          <figure class="cs-fig cs-ph">
+            <!-- replace the tile with: <img src="../../assets/img/fleetline/fig-4-information-architecture.webp" alt="..."> -->
+            <div class="ph" style="aspect-ratio: 16 / 10"><span>Image placeholder · fig. 4</span></div>
+            <figcaption>fig. 4 — information architecture</figcaption>
+          </figure>
+          <div class="cs-prose">
+            <ul class="cs-list cs-list--prose">
+              <li><span class="cs-strong">The inference model.</span> It reads stops and route changes using route history, past stops at the same location, each driver’s patterns, and what nearby vehicles are doing.</li>
+              <li><span class="cs-strong">Edge cases:</span>
+                <ul class="cs-list cs-list--nested">
+                  <li><span class="cs-strong">Dead zones:</span> the phone logs motion offline and syncs when signal returns.</li>
+                  <li><span class="cs-strong">Tampering:</span> the server sets the timestamps, not the phone.</li>
+                  <li><span class="cs-strong">Ignored prompts:</span> repeated silence at one spot is read as a routine stop. One wrong label can’t change the model, because a pattern needs evidence across many trips and drivers.</li>
+                </ul>
+              </li>
+              <li><span class="cs-strong">Left out on purpose:</span> compliance, analytics, accounting and reporting. Each one adds friction to adoption.</li>
+            </ul>
+          </div>
+          <p class="todo todo--block">[add: user stories, user flows, wireframes and rejected concepts]</p>
+        </div>
+      </section>
+
+      <!-- ===== [004] OUTCOME ===== -->
+      <section class="block rise" id="outcome" aria-labelledby="h-outcome">
+        <div class="cs-body">
+          <p class="cs-kicker">[004]</p>
+          <h2 class="cs-title" id="h-outcome">Outcome</h2>
+          <figure class="cs-fig cs-ph">
+            <!-- replace the tile with: <img src="../../assets/img/fleetline/fig-1-live-board.webp" alt="..."> -->
+            <div class="ph" style="aspect-ratio: 16 / 10"><span>Image placeholder · fig. 1</span></div>
+            <figcaption>fig. 1 — live board</figcaption>
+          </figure>
+          <div class="cs-prose"><p><span class="cs-strong">Live board:</span> every active trip in one view. Filter by route, status or priority, and assign drivers without leaving the page.</p></div>
+          <figure class="cs-fig cs-ph">
+            <!-- replace the tile with: <img src="../../assets/img/fleetline/fig-2-map-view.webp" alt="..."> -->
+            <div class="ph" style="aspect-ratio: 16 / 10"><span>Image placeholder · fig. 2</span></div>
+            <figcaption>fig. 2 — map view</figcaption>
+          </figure>
+          <div class="cs-prose"><p><span class="cs-strong">Map view:</span> switch between list and map. Markers are coloured by trip status, so problems stand out at a glance.</p></div>
+          <figure class="cs-fig cs-ph">
+            <!-- replace the tile with: <img src="../../assets/img/fleetline/fig-3-alert-panel.webp" alt="..."> -->
+            <div class="ph" style="aspect-ratio: 16 / 10"><span>Image placeholder · fig. 3</span></div>
+            <figcaption>fig. 3 — alert panel</figcaption>
+          </figure>
+          <div class="cs-prose">
+            <p><span class="cs-strong">Alert panel:</span> a slide-over panel with stop duration, location and the system’s best guess. For example: “Likely weighbridge queue at Dankuni, 72% confidence. 3 vehicles stopped nearby, and it matches this driver’s usual stop.” The main button changes with confidence: “Call driver” when it’s unsure, “Mark as known” when it’s confident.</p>
+          </div>
+          <blockquote class="cs-quote">This is a concept, not a shipped product, so there are no usage numbers. The pitch to operators is fewer avoidable calls per trip, which they can feel in a week, unlike GPS they never opened.</blockquote>
+        </div>
+      </section>
+
+      <!-- ===== [005] LEARNINGS ===== -->
+      <section class="block rise" id="learnings" aria-labelledby="h-learnings">
+        <div class="cs-body">
+          <p class="cs-kicker">[005]</p>
+          <h2 class="cs-title" id="h-learnings">Learnings</h2>
+          <div class="cs-prose">
+            <ul class="cs-list cs-list--prose">
+              <li>My own research said the driver is the only real-time data source and the place where products fail. I still designed only the dispatcher side, and the whole system depends on driver input.</li>
+              <li>The confidence scores are made up. I never checked whether dispatchers would trust a percentage enough to skip a call.</li>
+              <li>Surveys told me how people say they work. I didn’t watch anyone’s actual day.</li>
+              <li>Pricing was the top complaint in my research, and I didn’t address it.</li>
+              <li>Shifting from visibility to context was the most valuable moment of the project. Everything good came after it.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== [006] RETROSPECTIVE ===== -->
+      <section class="block rise" id="retrospective" aria-labelledby="h-retro">
+        <div class="cs-body">
+          <p class="cs-kicker">[006]</p>
+          <h2 class="cs-title" id="h-retro">Retrospective</h2>
+          <div class="cs-prose">
+            <ul class="cs-list cs-list--prose">
+              <li>Spend a full day with a dispatcher. Log every call, mark which ones were avoidable, and replace “40+ calls” with my own number.</li>
+              <li>Design the driver’s stop-labelling flow first, because the model is only as good as that input.</li>
+              <li>Test the alert card with 3–5 dispatchers. What confidence level makes them skip the call?</li>
+              <li>Set one success metric at the start: avoidable calls per trip.</li>
+              <li>Sketch a pricing and onboarding model, since research showed pricing is what kills adoption.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RESEARCH ===== -->
+      <section class="block rise" id="research" aria-labelledby="h-research">
+        <div class="cs-body">
+          <p class="cs-kicker">↗</p>
+          <h2 class="cs-title" id="h-research">Research</h2>
+          <div class="cs-prose">
+            <ul class="cs-list cs-list--prose">
+              <li>Notion R&amp;D doc <span class="todo">[add: link]</span></li>
+              <li>FigJam IA <span class="todo">[add: link]</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-end">
+        <a class="btn" href="../../">Back to all work
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <footer class="footer">
+        <span aria-hidden="true">✳︎</span>
+        <span>Designed by Riddhiman, 2026 // V3.4</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
