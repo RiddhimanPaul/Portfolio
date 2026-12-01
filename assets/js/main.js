@@ -418,6 +418,11 @@
     audio.addEventListener("ended", stop);
 
     albums.forEach(function (el) {
+      // phones: the whole cover is the play/pause target
+      el.querySelector(".album__cover").addEventListener("click", function (e) {
+        if (window.innerWidth >= 810 || e.target.closest(".album__pill")) return;
+        el.querySelector(".album__pill").click();
+      });
       el.querySelector(".album__pill").addEventListener("click", function () {
         if (el.classList.contains("no-preview")) { window.open(el.dataset.fallback, "_blank", "noopener"); return; }
         if (current === el) {                       // toggle pause / resume on the same album
