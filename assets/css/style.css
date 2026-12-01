@@ -278,7 +278,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .block__media img { width: 100%; height: 100%; object-fit: cover; }
 a.block__media { text-decoration: none; }
-a.block__media:hover { opacity: 0.6; }
+a.block__media:hover { opacity: 0.88; }
 
 .block__foot {
   display: flex;
