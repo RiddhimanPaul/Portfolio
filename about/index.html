@@ -13,7 +13,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=5ea34dea">
+  <link rel="stylesheet" href="../assets/css/style.css?v=48d96d92">
   <script>try{if(!sessionStorage.getItem("rp-loaded")||/[?&]loader\b/.test(location.search))document.documentElement.classList.add("is-loading")}catch(e){}</script>
 </head>
 <body>
@@ -126,17 +126,24 @@
       <section class="block rise" id="artworks" aria-labelledby="h-art">
         <div class="block__head"><span>[003]</span><h2 id="h-art">Occasionally I am an artist</h2></div>
         <div class="section-body">
-          <!-- To add a piece: drop a .webp in assets/img/art/ and copy a <figure class="art"> below. -->
+          <!-- Justified rows: each .art-row fills the width at one shared height.
+               To add a piece: drop a .webp in assets/img/art/, copy a <figure>, set --r to width / height. -->
           <div class="art-grid">
-            <figure class="art"><img class="art__media" src="../assets/img/art/short-hair.webp" width="1086" height="1400" alt="Charcoal-style portrait of a woman with short dark hair and hoop earrings" loading="lazy" decoding="async"><figcaption><span class="label">[001]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/sunglasses.webp" width="1390" height="1400" alt="Monochrome portrait of a woman looking over narrow sunglasses" loading="lazy" decoding="async"><figcaption><span class="label">[002]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/starship.webp" width="1400" height="819" alt="A starship skimming the atmosphere of a red planet at sunrise" loading="lazy" decoding="async"><figcaption><span class="label">[003]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/old-man.webp" width="1310" height="1400" alt="Painted portrait of an older man with white hair against a grey ground" loading="lazy" decoding="async"><figcaption><span class="label">[004]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/green.webp" width="1050" height="1400" alt="Painted portrait of a woman with long black hair against a green field" loading="lazy" decoding="async"><figcaption><span class="label">[005]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/smoke.webp" width="1158" height="1400" alt="Monochrome portrait of a woman with a cigarette, eyes closed, face half covered by her hand" loading="lazy" decoding="async"><figcaption><span class="label">[006]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/earring.webp" width="1323" height="1400" alt="Charcoal-style profile portrait of a woman with a round earring" loading="lazy" decoding="async"><figcaption><span class="label">[007]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/canyon.webp" width="1024" height="628" alt="Monochrome concept sketch of two figures walking through a snowy canyon beneath a towering industrial structure" loading="lazy" decoding="async"><figcaption><span class="label">[008]</span></figcaption></figure>
-            <figure class="art"><img class="art__media" src="../assets/img/art/neon.webp" width="1400" height="967" alt="Night scene of a wrecked vehicle crackling with violet energy beneath a neon-lit pylon and a full moon" loading="lazy" decoding="async"><figcaption><span class="label">[009]</span></figcaption></figure>
+            <div class="art-row">
+              <figure class="art" style="--r:0.7757"><img class="art__media" src="../assets/img/art/short-hair.webp" width="1086" height="1400" alt="Charcoal-style portrait of a woman with short dark hair and hoop earrings" loading="lazy" decoding="async"><figcaption><span class="label">[001]</span></figcaption></figure>
+              <figure class="art" style="--r:1.7094"><img class="art__media" src="../assets/img/art/starship.webp" width="1400" height="819" alt="A starship skimming the atmosphere of a red planet at sunrise" loading="lazy" decoding="async"><figcaption><span class="label">[002]</span></figcaption></figure>
+              <figure class="art" style="--r:0.8271"><img class="art__media" src="../assets/img/art/smoke.webp" width="1158" height="1400" alt="Monochrome portrait of a woman with a cigarette, eyes closed, face half covered by her hand" loading="lazy" decoding="async"><figcaption><span class="label">[003]</span></figcaption></figure>
+            </div>
+            <div class="art-row">
+              <figure class="art" style="--r:0.9929"><img class="art__media" src="../assets/img/art/sunglasses.webp" width="1390" height="1400" alt="Monochrome portrait of a woman looking over narrow sunglasses" loading="lazy" decoding="async"><figcaption><span class="label">[004]</span></figcaption></figure>
+              <figure class="art" style="--r:0.7500"><img class="art__media" src="../assets/img/art/green.webp" width="1050" height="1400" alt="Painted portrait of a woman with long black hair against a green field" loading="lazy" decoding="async"><figcaption><span class="label">[005]</span></figcaption></figure>
+              <figure class="art" style="--r:1.6306"><img class="art__media" src="../assets/img/art/canyon.webp" width="1024" height="628" alt="Monochrome concept sketch of two figures walking through a snowy canyon beneath a towering industrial structure" loading="lazy" decoding="async"><figcaption><span class="label">[006]</span></figcaption></figure>
+            </div>
+            <div class="art-row">
+              <figure class="art" style="--r:0.9357"><img class="art__media" src="../assets/img/art/old-man.webp" width="1310" height="1400" alt="Painted portrait of an older man with white hair against a grey ground" loading="lazy" decoding="async"><figcaption><span class="label">[007]</span></figcaption></figure>
+              <figure class="art" style="--r:1.4478"><img class="art__media" src="../assets/img/art/neon.webp" width="1400" height="967" alt="Night scene of a wrecked vehicle crackling with violet energy beneath a neon-lit pylon and a full moon" loading="lazy" decoding="async"><figcaption><span class="label">[008]</span></figcaption></figure>
+              <figure class="art" style="--r:0.9450"><img class="art__media" src="../assets/img/art/earring.webp" width="1323" height="1400" alt="Charcoal-style profile portrait of a woman with a round earring" loading="lazy" decoding="async"><figcaption><span class="label">[009]</span></figcaption></figure>
+            </div>
           </div>
           <a class="btn art-more" href="https://www.artstation.com/riddhiman" target="_blank" rel="noopener">More on ArtStation
             <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.56 5.38 9.93 2.75a.44.44 0 0 0-.62.62l1.88 1.88H7a5.7 5.7 0 0 0-5.69 5.69.44.44 0 0 0 .88 0A4.82 4.82 0 0 1 7 6.12h4.19L9.32 8a.44.44 0 0 0 .62.62L12.56 6a.44.44 0 0 0 0-.62Z" fill="currentColor"/></svg>
