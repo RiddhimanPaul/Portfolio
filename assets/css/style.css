@@ -480,8 +480,9 @@ a.block__media:hover { opacity: 0.88; }
 }
 .exp-bar button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; }
 .exp-bar button svg { width: 14px; height: 14px; fill: currentColor; }
-.exp-bar button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.exp-bar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.exp-bar button:hover { background: rgba(0, 0, 0, 0.07); border-color: var(--line); color: var(--ink); }
+.exp-bar button[aria-pressed="true"],
+.exp-bar button[aria-pressed="true"]:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .exp-grid { position: relative; padding: 56px 0 103px; margin-bottom: 50px; border-bottom: 1px solid var(--line); }
 .exp-grid:has([data-view="list"]) { padding-top: 24px; padding-bottom: 72px; }
