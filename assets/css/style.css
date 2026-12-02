@@ -325,10 +325,14 @@ a.block__media:hover { opacity: 0.88; }
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 68px 0;
   color: var(--text);
 }
+.footer__mark { flex: none; width: 15px; height: 15px; transform: rotate(45deg); opacity: 0.8; }
+/* the footer sits evenly between the last divider and the page end */
+.block:has(+ .footer),
+.exp-wrap:has(+ .footer) .exp-grid { margin-bottom: 0; }
 
 /* ==========================================================================
    ABOUT
