@@ -376,7 +376,7 @@ a.block__media:hover { opacity: 0.88; }
 .art { flex: var(--r, 1) 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .art__media { display: block; width: 100%; height: auto; background: var(--ph, #ececec); }
 .art figcaption { font-size: 14px; color: var(--muted); }
-.art-more { margin-top: 12px; align-self: flex-start; }
+.art-more { margin-top: 48px; align-self: flex-start; }
 
 /* Placeholder tile */
 .ph {
