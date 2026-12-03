@@ -692,7 +692,8 @@ a.block__media:hover { opacity: 0.88; }
   /* About */
   .block__top .dl { position: static; transform: none; margin: -12px 0 24px 16px; display: inline-flex; }
   .section-body { padding: 0 16px 88px; }
-  .cv { gap: 44px; }
+  .cv { gap: 72px; }                    /* more air between experiences on phones */
+  .cv:has(.cv__row--list) { gap: 44px; } /* skills list keeps its spacing */
   .cv__row { grid-template-columns: 1fr auto; }
   .cv__title { grid-column: 1; grid-row: 1; }
   .cv__org { grid-column: 2; grid-row: 1; }
