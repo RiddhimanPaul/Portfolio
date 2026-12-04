@@ -151,6 +151,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Name (with soft blurred echo, as in Framer) ----------------- */
 
+.name-h { margin: 0; font: inherit; line-height: inherit; }
+
 .name {
   position: relative;
   display: inline-block;
@@ -919,3 +921,8 @@ html.is-loading:not(.ld-ready)::before {
 .cs-ph figcaption, .cs-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .cs-list--prose { font-size: 16px; line-height: 1.5; gap: 12px; }
 .cs-list--nested { margin: 10px 0 0 18px; gap: 8px; }
+
+/* narrowest phones (320px): keep "Experiments" inside its nav cell */
+@media (max-width: 359.98px) {
+  .nav a { padding: 0 10px; font-size: 15px; }
+}
