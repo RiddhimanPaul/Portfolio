@@ -332,6 +332,97 @@
     apply(valid ? initial : "all");
   }
 
+  /* ---- Experiments: open image cards in a popup viewer ------------------ */
+  var lbLinks = Array.prototype.slice.call(document.querySelectorAll('a.exp[href$=".webp"]'));
+  if (lbLinks.length && window.HTMLDialogElement) {
+    var lb = document.createElement("dialog");
+    lb.className = "lb";
+    lb.setAttribute("aria-label", "Image viewer");
+    lb.innerHTML =
+      '<div class="lb__bar"><span class="lb__count"></span><button type="button" data-lb-close>Close</button></div>' +
+      '<figure class="lb__stage"><img class="lb__img" alt=""></figure>' +
+      '<div class="lb__foot"><div><p class="lb__title"></p><p class="lb__desc"></p></div>' +
+      '<div class="lb__nav"><button type="button" data-lb-step="-1">← Prev</button><button type="button" data-lb-step="1">Next →</button></div></div>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector(".lb__img");
+    var lbCount = lb.querySelector(".lb__count");
+    var lbTitle = lb.querySelector(".lb__title");
+    var lbDesc = lb.querySelector(".lb__desc");
+    var lbPrev = lb.querySelector('[data-lb-step="-1"]');
+    var lbNext = lb.querySelector('[data-lb-step="1"]');
+    var lbSet = [], lbAt = 0, lbFrom = null;
+    var txt = function (a, sel) { var el = a.querySelector(sel); return el ? el.textContent : ""; };
+    var preload = function (a) { if (a) { var im = new Image(); im.src = a.href; } };
+
+    var lbShow = function (i) {
+      lbAt = (i + lbSet.length) % lbSet.length;
+      var a = lbSet[lbAt];
+      var thumb = a.querySelector("img");
+      if (lbImg.getAttribute("src") !== a.href) {
+        lbImg.classList.add("is-loading");
+        lbImg.src = a.href;
+      }
+      lbImg.alt = thumb ? thumb.alt : "";
+      lbCount.textContent = "[" + txt(a, ".exp__id") + "] / " + String(lbSet.length).padStart(3, "0");
+      lbTitle.textContent = txt(a, ".exp__title");
+      lbDesc.textContent = txt(a, ".exp__desc");
+      lbPrev.disabled = lbNext.disabled = lbSet.length < 2;
+      preload(lbSet[(lbAt + 1) % lbSet.length]);
+      preload(lbSet[(lbAt - 1 + lbSet.length) % lbSet.length]);
+    };
+    var lbStep = function (d) { if (lbSet.length > 1) { lbShow(lbAt + d); tick(); } };
+    lbImg.addEventListener("load", function () { lbImg.classList.remove("is-loading"); });
+    lbImg.addEventListener("error", function () { lbImg.classList.remove("is-loading"); });
+
+    lbLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
+        e.preventDefault();
+        lbSet = lbLinks.filter(function (l) { return !l.hidden; });
+        lbFrom = a;
+        lbShow(lbSet.indexOf(a));
+        doc.classList.add("lb-lock");
+        lb.showModal();
+        lb.querySelector("[data-lb-close]").focus({ preventScroll: true });
+        tick();
+      });
+      a.addEventListener("pointerenter", function () { preload(a); }, { once: true });
+    });
+
+    lb.addEventListener("close", function () {
+      doc.classList.remove("lb-lock");
+      if (lbFrom) lbFrom.focus({ preventScroll: true });
+    });
+    lb.querySelector("[data-lb-close]").addEventListener("click", function () { lb.close(); tick(); });
+    lbPrev.addEventListener("click", function () { lbStep(-1); });
+    lbNext.addEventListener("click", function () { lbStep(1); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); }
+    });
+
+    // Click on empty space around the picture closes the viewer.
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.classList.contains("lb__stage")) { lb.close(); return; }
+      if (e.target !== lbImg || !lbImg.naturalWidth) return;
+      var r = lbImg.getBoundingClientRect();
+      var s = Math.min(r.width / lbImg.naturalWidth, r.height / lbImg.naturalHeight);
+      var w = lbImg.naturalWidth * s, h = lbImg.naturalHeight * s;
+      var x = e.clientX - r.left - (r.width - w) / 2, y = e.clientY - r.top - (r.height - h) / 2;
+      if (x < 0 || y < 0 || x > w || y > h) lb.close();
+    });
+
+    // Swipe left/right on touch screens.
+    var sx = null, sy = 0;
+    lb.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   /* ---- Album previews (About) ----------------------------------------- */
   /* Clicking the small label on a cover plays Apple's official 30-second preview of one track.
      The preview URL is looked up in the visitor's browser through the public

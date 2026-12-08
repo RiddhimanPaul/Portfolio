@@ -926,3 +926,42 @@ html.is-loading:not(.ld-ready)::before {
 @media (max-width: 359.98px) {
   .nav a { padding: 0 10px; font-size: 15px; }
 }
+
+/* ---------- Experiments: image viewer (popup) ----------------------------- */
+html.lb-lock { overflow: hidden; }
+.lb {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; color: var(--ink);
+  background: rgba(248, 248, 248, 0.97);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: lb-in 0.22s ease; }
+.lb::backdrop { background: transparent; }
+@keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+.lb__bar, .lb__foot { display: flex; justify-content: space-between; gap: 24px; padding: 0 var(--gutter-l); }
+.lb__bar { align-items: center; height: 56px; border-bottom: 1px solid var(--line); }
+.lb__count { font-family: var(--mono); font-size: 14px; color: var(--mono-text); }
+.lb__stage { position: relative; margin: 0; }
+.lb__img {
+  position: absolute; top: 24px; left: var(--gutter-l); width: calc(100% - 2 * var(--gutter-l)); height: calc(100% - 48px);
+  object-fit: contain; transition: opacity 0.25s ease;
+}
+.lb__img.is-loading { opacity: 0; }
+.lb__foot { align-items: flex-end; padding-top: 18px; padding-bottom: 24px; border-top: 1px solid var(--line); }
+.lb__title { margin: 0; font-size: 16px; font-weight: 500; color: var(--ink-2); }
+.lb__desc { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--text); max-width: 60ch; }
+.lb__nav { flex: none; display: flex; gap: 20px; }
+.lb button {
+  font: inherit; font-size: 16px; font-weight: 500; color: var(--accent); background: none; border: 0; cursor: pointer;
+  padding: 2px 4px; margin: 0 -4px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: background-color 0.12s ease, color 0.12s ease; -webkit-tap-highlight-color: transparent;
+}
+.lb button:hover, .lb button:focus-visible { background: var(--accent); color: #fff; text-decoration-color: transparent; outline: none; }
+.lb button:disabled { color: var(--muted); cursor: default; background: none; text-decoration-color: currentColor; }
+@media (max-width: 809.98px) {
+  .lb__bar, .lb__foot { padding-left: 16px; padding-right: 16px; }
+  .lb__img { top: 16px; left: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
+  .lb__foot { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .lb__nav { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } .lb__img { transition: none; } }
