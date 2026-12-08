@@ -350,7 +350,7 @@
     var lbDesc = lb.querySelector(".lb__desc");
     var lbPrev = lb.querySelector('[data-lb-step="-1"]');
     var lbNext = lb.querySelector('[data-lb-step="1"]');
-    var lbSet = [], lbAt = 0, lbFrom = null;
+    var lbSet = [], lbAt = 0, lbFrom = null, lbPushed = false;
     var txt = function (a, sel) { var el = a.querySelector(sel); return el ? el.textContent : ""; };
     var preload = function (a) { if (a) { var im = new Image(); im.src = a.href; } };
 
@@ -383,14 +383,21 @@
         lbShow(lbSet.indexOf(a));
         doc.classList.add("lb-lock");
         lb.showModal();
+        // Give the popup its own history entry, so the browser's Back
+        // (button, two-finger swipe) closes it instead of leaving the page.
+        if (!lbPushed && history.pushState) { history.pushState({ lb: 1 }, ""); lbPushed = true; }
         lb.querySelector("[data-lb-close]").focus({ preventScroll: true });
         tick();
       });
       a.addEventListener("pointerenter", function () { preload(a); }, { once: true });
     });
 
+    window.addEventListener("popstate", function () {
+      if (lbPushed) { lbPushed = false; if (lb.open) lb.close(); }
+    });
     lb.addEventListener("close", function () {
       doc.classList.remove("lb-lock");
+      if (lbPushed) { lbPushed = false; history.back(); } // drop the popup's history entry
       if (lbFrom) lbFrom.focus({ preventScroll: true });
     });
     lb.querySelector("[data-lb-close]").addEventListener("click", function () { lb.close(); tick(); });
