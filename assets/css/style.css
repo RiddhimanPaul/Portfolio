@@ -904,6 +904,17 @@ html.is-loading:not(.ld-ready)::before {
   .cs-end { padding: 40px 16px 0; }
 }
 
+/* Case study: comparison table (Landed benchmark) */
+.cs-table-wrap { overflow-x: auto; }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; text-align: left; }
+.cs-table th { padding: 0 16px 10px 0; font-weight: 400; color: var(--muted); vertical-align: bottom; }
+.cs-table td { padding: 12px 16px 12px 0; border-top: 1px solid var(--line); color: var(--text); vertical-align: top; }
+.cs-table td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.cs-table tr:last-child td { border-bottom: 1px solid var(--line); }
+@media (max-width: 809.98px) {
+  .cs-table { min-width: 560px; }
+}
+
 /* Case study: visible content placeholders */
 .todo {
   padding: 0 4px;
