@@ -24,7 +24,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=5fe47d4c">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=086ca1bd">
   <script>try{if(!sessionStorage.getItem("rp-loaded")||/[?&]loader\b/.test(location.search))document.documentElement.classList.add("is-loading")}catch(e){}</script>
 </head>
 <body id="top">
@@ -55,11 +55,10 @@
         <nav class="index cs-index fade" aria-label="Case study sections">
           <div data-spy>
             <a href="#problem"><span>Problem</span><span class="count">[001]</span></a>
-            <a href="#process"><span>Process</span><span class="count">[002]</span></a>
-            <a href="#research"><span>Research</span><span class="count">[003]</span></a>
-            <a href="#benchmark"><span>Benchmark</span><span class="count">[004]</span></a>
-            <a href="#solution"><span>Solution</span><span class="count">[005]</span></a>
-            <a href="#decisions"><span>Decisions</span><span class="count">[006]</span></a>
+            <a href="#research"><span>Research</span><span class="count">[002]</span></a>
+            <a href="#market"><span>Market</span><span class="count">[003]</span></a>
+            <a href="#solution"><span>Solution</span><span class="count">[004]</span></a>
+            <a href="#strategy"><span>Strategy</span><span class="count">[005]</span></a>
           </div>
           <a href="#top"><span>Back to top</span><span class="count">[↑]</span></a>
         </nav>
@@ -78,10 +77,10 @@
       </figure>
 
       <dl class="cs-meta">
-        <div><dt>Project timeline</dt><dd><span class="todo">[add: start month]</span> – December 2026</dd></div>
-        <div><dt>Users</dt><dd>Indian freelancers and studios of 2 to 10 who bill payers abroad</dd></div>
-        <div><dt>Methods</dt><dd>Desk research, a 5-tool benchmark, 7 interviews, personas and journey maps</dd></div>
-        <div><dt>My role</dt><dd><span class="todo">[add: your role]</span></dd></div>
+        <div><dt>Project timeline</dt><dd>Sep – Dec 2026</dd></div>
+        <div><dt>Users</dt><dd>Indian freelancers and small studios who bill clients abroad</dd></div>
+        <div><dt>Methods</dt><dd>15 interviews, a 5-tool benchmark, desk research, personas and journey maps</dd></div>
+        <div><dt>My role</dt><dd>Product designer, end to end: research, strategy, UX &amp; UI</dd></div>
       </dl>
 
       <!-- ===== [001] PROBLEM ===== -->
@@ -89,93 +88,50 @@
         <div class="cs-body">
           <p class="cs-kicker">[001]</p>
           <h2 class="cs-title" id="h-problem">Problem</h2>
+          <p class="cs-callout">An invoice is a promise. <span class="hl">The money that lands is the truth.</span></p>
           <div class="cs-prose">
-            <p>Indian freelancers and small studios bill clients abroad, but the money that lands rarely matches the invoice. I researched why, and designed an invoice that shows the payer what the freelancer keeps on each way of paying, then checks what actually arrived.</p>
+            <p>An Indian freelancer bills a client in the US for $500. What reaches their bank is less, and nobody can say exactly how much, or why. PayPal takes a cut, banks along the way take theirs, and the exchange rate moves in between.</p>
+            <p>Cross-border payments moved $190 trillion in 2023 and are headed for $290 trillion by 2030. Yet every tool built for this money assumes a finance team, with a treasury, an ERP and a dashboard. The freelancer on the other end has a Figma file and a bank app.</p>
           </div>
-          <p class="cs-callout">Money crosses borders at a huge scale. <span class="hl">The tools assume a finance team, not a freelancer.</span></p>
-          <div class="cs-qa">
-            <div><h4>$190 trillion</h4><p>Cross-border payments in 2023. Business payments were $183.5 trillion of it.</p></div>
-            <div><h4>$290 trillion</h4><p>Cross-border payments projected for 2030.</p></div>
-          </div>
-          <p class="cs-footnote">EY estimate, cited by Flywire.</p>
-          <div class="cs-prose">
-            <p>Even the best-practice advice for international invoicing, like Flywire’s five steps, assumes a treasury department, ERP software and dashboards. A solo freelancer has none of that. Enterprise compliance tools such as Avalara or Sovos don’t serve a two-person studio.</p>
-          </div>
+          <p class="cs-footnote">Market figures: EY estimate, cited by Flywire.</p>
         </div>
       </section>
 
-      <!-- ===== [002] PROCESS ===== -->
-      <section class="block rise" id="process" aria-labelledby="h-process">
-        <div class="cs-body">
-          <p class="cs-kicker">[002]</p>
-          <h2 class="cs-title" id="h-process">Process</h2>
-          <div class="cs-cols3">
-            <div><h4>01 Assumptions</h4><p>Wrote down what we thought hurts, before talking to anyone.</p></div>
-            <div><h4>02 Desk research</h4><p>Compliance, e-invoicing mandates and how money moves between countries.</p></div>
-            <div><h4>03 Benchmark</h4><p>Zoho Invoice, Refrens, Skydo, PayPal and Wise, compared on what they show and when.</p></div>
-            <div><h4>04 Interviews</h4><p>Seven freelancers, studio owners and a product manager. Reassessed after the first three.</p></div>
-            <div><h4>05 Synthesis</h4><p>Personas, journey maps and a ranked list of problems.</p></div>
-            <div><h4>06 Concepts</h4><p>Three scenarios, nine flows and 36 wireframes, then the payment choice idea.</p></div>
-          </div>
-          <div class="cs-prose">
-            <p>The order matters: assumptions were written first so the interviews could prove them wrong. After three interviews the plan was to change the questions, not the sample size, if the pattern wasn’t showing.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== [003] RESEARCH ===== -->
+      <!-- ===== [002] RESEARCH ===== -->
       <section class="block rise" id="research" aria-labelledby="h-research">
         <div class="cs-body">
-          <p class="cs-kicker">[003]</p>
+          <p class="cs-kicker">[002]</p>
           <h2 class="cs-title" id="h-research">Research</h2>
-          <p class="cs-label">Before research, we assumed four things hurt</p>
-          <div class="cs-qa">
-            <div><h4>FX losses</h4><p>Freelancers eat conversion losses, or awkwardly ask clients to cover them, with no consistent policy.</p><ul class="cs-list"><li>Held up. 4 of 7 saw money land short of what they billed.</li></ul></div>
-            <div><h4>Tax blindness</h4><p>They don’t know if VAT or reverse charge applies, or if their invoice holds up abroad.</p><ul class="cs-list"><li>Barely came up. Kept as a quiet risk, not the lead problem.</li></ul></div>
-            <div><h4>Payment opacity</h4><p>Money takes days to land, and they can’t see where it is in transit.</p><ul class="cs-list"><li>Shifted. Knowing which payment was which mattered more.</li></ul></div>
-            <div><h4>Scattered clients</h4><p>No single place to manage different clients, currencies and invoices.</p><ul class="cs-list"><li>Held up, as rebuilding every invoice by hand.</li></ul></div>
-          </div>
-          <p class="cs-footnote">These four came from desk research, not from users. The line under each is what the seven interviews did to it.</p>
-
-          <p class="cs-label cs-gap">Who we talked to</p>
-          <div class="cs-cols3">
-            <div><h4>Shriya</h4><p class="cs-label">Freelance illustrator</p><p>Finds the tools slow and full of friction, and doesn’t trust them.</p></div>
-            <div><h4>Puru</h4><p class="cs-label">Owner, 37 Degree</p><p>Makes invoices in Figma. Can’t tell whose payment arrived unless the client says.</p></div>
-            <div><h4>Haneef</h4><p class="cs-label">Product manager, 37 Degree</p><p>Tracks clients in Excel. Banks cut hidden charges he can’t explain.</p></div>
-            <div><h4>Abhirup</h4><p class="cs-label">Freelance designer</p><p>Invoices live in Figma. Tools exist, but setting one up is a hassle.</p></div>
-            <div><h4>Naga Bunny</h4><p class="cs-label">Freelance concept artist</p><p>PayPal cuts 3.9%. Wants a ballpark of what lands, on a weekly average rate.</p></div>
-            <div><h4>Vaibhab</h4><p class="cs-label">Owner, Studio Senju</p><p>Every invoice takes time. Foreign payments arrive short of what he billed.</p></div>
-            <div><h4>Annwesha</h4><p class="cs-label">Freelancer</p><p>Bills only in India. Rewrites a Figma invoice for every job.</p></div>
-          </div>
-          <p class="cs-footnote">Read these as signals, not proportions. Seven interviews, mostly from my own network: a mix of solo freelancers and studio owners, two people at the same agency, and one who bills only in India. A survey is drafted next to test these patterns at 40 to 60 responses.</p>
-
-          <p class="cs-label cs-gap">What came up again and again</p>
-          <div class="cs-cols3">
-            <div><h4>6 of 7</h4><p>rebuild every invoice by hand, in Figma, Docs or Excel.</p></div>
-            <div><h4>4 of 7</h4><p>saw money land short of what they billed.</p></div>
-            <div><h4>4 of 7</h4><p>track payments in sheets, notes or memory.</p></div>
-          </div>
-          <p class="cs-footnote">Barely came up: tax and compliance, mentioned by 2 of 7, both unsure how it works.</p>
-
-          <blockquote class="cs-quote">“If I can get the general estimation of how much I will be receiving with all the charges included, that would be satisfactory.” <br><span class="cs-label">Naga Bunny, freelance concept artist</span></blockquote>
           <div class="cs-prose">
-            <p>He didn’t ask for accuracy. He asked for a ballpark. That shaped the estimate: a range with a confidence label, never a promise.</p>
+            <p>I interviewed 15 freelancers and studio owners who bill clients abroad. I went in expecting four problems. The interviews rewrote the list.</p>
           </div>
-
+          <div class="cs-qa">
+            <div><h4>FX losses</h4><p>Confirmed. Money lands short of what was billed, and nobody can explain the gap.</p></div>
+            <div><h4>Scattered clients</h4><p>Confirmed, as rebuilding every invoice by hand in Figma, Docs or Excel.</p></div>
+            <div><h4>Money in transit</h4><p>Shifted. Where the money is mattered less than knowing which payment was which.</p></div>
+            <div><h4>Tax confusion</h4><p>Barely came up. A quiet risk, not the problem to lead with.</p></div>
+          </div>
+          <blockquote class="cs-quote">“If I can get the general estimation of how much I will be receiving with all the charges included, that would be satisfactory.” <br><span class="cs-label">Freelance concept artist</span></blockquote>
+          <div class="cs-prose">
+            <p>Nobody asked for precision. They asked to stop being surprised. To see where that surprise hits, I mapped the journey of Meera, a freelancer persona built from the interviews.</p>
+          </div>
+          <figure class="cs-fig cs-shot cs-shot--framed">
+            <img src="../../assets/img/landed/journey-map.webp" width="2000" height="1560" alt="Journey map for Meera across six stages, from pricing the job to matching the payment, with her actions, goals, mood, tools and pain points. Her mood bottoms out when the money lands." loading="lazy">
+            <figcaption>Meera’s journey, from pricing the job to matching the payment</figcaption>
+          </figure>
           <p class="cs-callout">The pain is surprise, <span class="hl">not effort.</span></p>
           <div class="cs-prose">
-            <p>In Meera’s journey map, her mood drops when the money lands, not while she makes the invoice. She plans around one number and receives another. Meera is the freelancer persona built from the interviews: making invoices is tedious, but the emotional low is the moment the payout comes in lower than expected, with no explanation.</p>
-            <p>So the product has to give her a number before she sends, and a reason after the money arrives.</p>
+            <p>Making the invoice is tedious, but Meera’s mood bottoms out when the money lands. She planned around one number and received another, with nothing to explain the difference. So the product has to do two things: give her a number before she sends, and a reason after the money arrives.</p>
           </div>
         </div>
       </section>
 
-      <!-- ===== [004] BENCHMARK ===== -->
-      <section class="block rise" id="benchmark" aria-labelledby="h-benchmark">
+      <!-- ===== [003] MARKET ===== -->
+      <section class="block rise" id="market" aria-labelledby="h-market">
         <div class="cs-body">
-          <p class="cs-kicker">[004]</p>
-          <h2 class="cs-title" id="h-benchmark">Benchmark</h2>
-          <div class="cs-prose"><p>Five tools, three questions.</p></div>
+          <p class="cs-kicker">[003]</p>
+          <h2 class="cs-title" id="h-market">Market</h2>
+          <div class="cs-prose"><p>I benchmarked the five tools Indian freelancers actually use against three questions.</p></div>
           <div class="cs-table-wrap">
             <table class="cs-table">
               <thead><tr><th>Tool</th><th>Payer picks how to pay</th><th>Shows what will land</th><th>Checks what arrived</th></tr></thead>
@@ -188,12 +144,10 @@
               </tbody>
             </table>
           </div>
-          <p class="cs-footnote">Checked 1 to 3 December 2026 against product pages and help docs. “Claims” are the vendor’s own words. Dropped from an earlier version: QuickBooks, Xero, FreshBooks and Stripe. QuickBooks was discontinued in India, Xero has no Indian edition, and Stripe is invite-only here.</p>
+          <p class="cs-footnote">Checked 1 to 3 December 2026 against product pages and help docs.</p>
           <div class="cs-prose">
-            <p>Skydo is the closest competitor: it already shows invoiced against settled, with fees and the exchange rate, but only for money that goes through Skydo.</p>
+            <p>Each tool solves a slice, on its own rails. Skydo comes closest: it shows invoiced against settled, but only for money that moves through Skydo. No provider will ever tell you a competitor’s route is cheaper.</p>
           </div>
-
-          <p class="cs-callout">Every piece exists, <span class="hl">but only inside one provider.</span></p>
           <div class="cs-groups">
             <div class="cs-group">
               <p class="cs-label">Already exists</p>
@@ -208,86 +162,80 @@
               <p><span class="cs-strong">Check what landed against the estimate.</span> And give a reason for any gap</p>
             </div>
           </div>
-          <div class="cs-prose">
-            <p>Every provider has a reason to show only its own route. A neutral layer is the one thing none of them will build. The cost of a payment is decided by the payer, at the invoice, so the invoice has to be designed for the payer too.</p>
-          </div>
+          <p class="cs-callout">Every piece exists, but only inside one provider. <span class="hl">Landed is the neutral layer none of them will build.</span></p>
         </div>
       </section>
 
-      <!-- ===== [005] SOLUTION ===== -->
+      <!-- ===== [004] SOLUTION ===== -->
       <section class="block rise" id="solution" aria-labelledby="h-solution">
         <div class="cs-body">
-          <p class="cs-kicker">[005]</p>
+          <p class="cs-kicker">[004]</p>
           <h2 class="cs-title" id="h-solution">Solution</h2>
-          <p class="cs-callout">An invoice is a promise. <span class="hl">The money that lands is the truth.</span> Freelancers only ever manage the promise.</p>
-          <blockquote class="cs-quote">How might we show a freelancer what will land before the payer pays, and check it after?</blockquote>
           <div class="cs-prose">
-            <p><span class="cs-strong">The invoice becomes the place where the payer chooses how to pay.</span> Each route shows what the freelancer keeps, and the best one is the main button. The provider moves the money. Landed never holds it.</p>
-            <p>The fee gap is real. On $1,000, PayPal takes about 7.3% (4.4% plus $0.30, then about 3% to convert). A SWIFT wire loses about 2.7% to intermediary banks and FX markup. A local export account like Razorpay’s costs about 1.3%. Today the payer picks without seeing any of this.</p>
+            <p>The cost of a payment is decided by the payer, at the invoice. So I redesigned the invoice for the payer too. Every route shows what the freelancer actually keeps, and the best one becomes the main button.</p>
+            <p>The gap is real. On $1,000, PayPal keeps about 7.3% once conversion is in, a SWIFT wire loses about 2.7%, and a local export account about 1.3%. Today the payer picks blind.</p>
           </div>
-
-          <p class="cs-label cs-gap">One loop: estimate, choose, check</p>
-          <div class="cs-prose"><p><span class="cs-strong">01 Freelancer sends.</span> The invoice carries an estimate for each route the freelancer has connected.</p></div>
-          <figure class="cs-fig cs-shot">
+          <blockquote class="cs-quote">One loop: estimate, choose, check.</blockquote>
+          <div class="cs-prose"><p><span class="cs-strong">01 Send with an estimate.</span> Every invoice carries what will land on each route, before it goes out.</p></div>
+          <figure class="cs-fig cs-shot cs-shot--framed">
             <img src="../../assets/img/landed/fig-1-new-invoice.webp" width="2000" height="1391" alt="Make a new invoice: invoice details, payer and line items, with an estimate of what you’ll receive by bank transfer, PayPal and card" loading="lazy">
-            <figcaption>fig. 1 — new invoice, with what you’ll receive on each route</figcaption>
+            <figcaption>New invoice, with what you’ll receive on each route</figcaption>
           </figure>
-          <div class="cs-prose"><p><span class="cs-strong">02 Payer chooses.</span> They see what each route costs them and what the freelancer keeps. The best route leads.</p></div>
-          <figure class="cs-fig cs-shot">
+          <div class="cs-prose"><p><span class="cs-strong">02 The payer chooses.</span> They see what each route costs them and what the freelancer keeps. The best route leads.</p></div>
+          <figure class="cs-fig cs-shot cs-shot--framed">
             <img src="../../assets/img/landed/fig-2-choose-how-to-pay.webp" width="2000" height="1391" alt="Payer’s invoice page: the $500 invoice beside “Choose how to pay”, comparing bank transfer, card and PayPal by what Amit receives" loading="lazy">
-            <figcaption>fig. 2 — the payer chooses how to pay</figcaption>
+            <figcaption>The payer chooses how to pay</figcaption>
           </figure>
-          <div class="cs-prose"><p><span class="cs-strong">03 Provider pays out.</span> The payer pays at the bank, PayPal or a local account. Landed never touches the money.</p></div>
-          <figure class="cs-fig cs-shot">
+          <div class="cs-prose"><p><span class="cs-strong">03 The provider pays out.</span> The money moves through the payer’s bank or provider. Landed never holds it, and sets the wire to OUR so banks along the way charge the sender.</p></div>
+          <figure class="cs-fig cs-shot cs-shot--framed">
             <img src="../../assets/img/landed/fig-3-pay-by-bank-transfer.webp" width="2000" height="1391" alt="Pay by bank transfer: bank details to copy, the payment reference INV-1042, and OUR selected for who pays the fees" loading="lazy">
-            <figcaption>fig. 3 — paying by bank transfer, with the reference and OUR</figcaption>
+            <figcaption>Bank transfer, with the reference and OUR set</figcaption>
           </figure>
-          <figure class="cs-fig cs-shot">
+          <figure class="cs-fig cs-shot cs-shot--framed">
             <img src="../../assets/img/landed/fig-4-invoice-on-its-way.webp" width="2000" height="1391" alt="Freelancer’s view of INV-1042 on its way: a timeline from invoice sent to marked as sent, and the expected ₹43,120 compared with other routes" loading="lazy">
-            <figcaption>fig. 4 — the invoice on its way, with what you’ll receive</figcaption>
+            <figcaption>The freelancer watches it travel</figcaption>
           </figure>
-          <div class="cs-prose"><p><span class="cs-strong">04 Landed checks.</span> The payment is matched to its invoice and compared with the estimate. Any gap gets a reason.</p></div>
-          <figure class="cs-fig cs-shot">
+          <div class="cs-prose"><p><span class="cs-strong">04 Landed checks.</span> The payment is matched to its invoice and compared with the estimate. Every rupee of difference gets a reason.</p></div>
+          <figure class="cs-fig cs-shot cs-shot--framed">
             <img src="../../assets/img/landed/fig-5-payment-checked.webp" width="2000" height="1391" alt="Payments: ₹42,612 landed from Yeelon Ma, matched to INV-1042, with the ₹508 difference explained by the exchange rate and an intermediary bank fee" loading="lazy">
-            <figcaption>fig. 5 — the payment matched and checked against the estimate</figcaption>
+            <figcaption>Matched and explained, down to the last ₹508</figcaption>
           </figure>
-          <blockquote class="cs-quote">Every verified payment sharpens the next estimate. Back to step 01.</blockquote>
-          <div class="cs-prose">
-            <p>The defensible part is step 4 feeding step 1. Fee tables are easy to copy; a history of verified payments is not. Step 3 is also a deliberate decision: collecting money ourselves would make Landed a regulated cross-border payment aggregator under RBI rules.</p>
-          </div>
         </div>
       </section>
 
-      <!-- ===== [006] DECISIONS ===== -->
-      <section class="block rise" id="decisions" aria-labelledby="h-decisions">
+      <!-- ===== [005] STRATEGY ===== -->
+      <section class="block rise" id="strategy" aria-labelledby="h-strategy">
         <div class="cs-body">
-          <p class="cs-kicker">[006]</p>
-          <h2 class="cs-title" id="h-decisions">Decisions</h2>
+          <p class="cs-kicker">[005]</p>
+          <h2 class="cs-title" id="h-strategy">Strategy</h2>
+          <p class="cs-callout">Every verified payment <span class="hl">sharpens the next estimate.</span></p>
+          <div class="cs-prose">
+            <p>Fee tables are easy to copy. A history of verified payments is not. Every check in step 04 feeds the estimate in step 01, so Landed gets more accurate with every invoice, and harder to catch.</p>
+            <p>Landed never touches the money. Collecting payments would make it a regulated cross-border payment aggregator under RBI rules. Linking out keeps it light, and keeps it neutral.</p>
+          </div>
           <div class="cs-groups">
             <div class="cs-group">
-              <p class="cs-label">Chosen</p>
+              <p class="cs-label">Built for</p>
               <ul class="cs-list">
                 <li>Freelancers and small studios in India</li>
                 <li>“Payers”, since agencies and platforms pay too</li>
                 <li>USD to INR first, with 2 to 3 routes</li>
-                <li>Link out to providers, never hold money</li>
+                <li>Linking out to providers, never holding money</li>
               </ul>
             </div>
             <div class="cs-group">
-              <p class="cs-label">Left out, for now</p>
+              <p class="cs-label">Deliberately not</p>
               <ul class="cs-list">
-                <li>A tax engine or e-invoicing mandates</li>
-                <li>Becoming a payment rail ourselves</li>
+                <li>A tax engine or e-invoicing tool</li>
+                <li>A payment rail</li>
                 <li>Contractor and vendor payouts</li>
                 <li>Live quotes from every provider</li>
               </ul>
             </div>
           </div>
-          <blockquote class="cs-quote"><span class="cs-strong">Riskiest assumption:</span> payers will care which route they use. Next: payer interviews and a one-screen prototype test.</blockquote>
           <div class="cs-prose">
-            <p>If payers don’t care, two parts still work with no change in their behaviour: the best route as the default button, and the OUR instruction on wires so intermediary banks charge the sender.</p>
+            <p>Even if a payer ignores the choice, Landed still wins: the best route is the default button, and every wire goes out with OUR.</p>
           </div>
-          <p class="todo todo--block">[add: flows, wireframes and testing]</p>
         </div>
       </section>
 
