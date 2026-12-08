@@ -852,6 +852,7 @@ html.is-loading:not(.ld-ready)::before {
 .cs-group .cs-label { margin-bottom: 14px; }
 
 .cs-callout { max-width: 640px; font-size: 18px; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); }
+.cs-callout--spaced { margin-top: 40px; }
 .hl { padding: 0 0.15em; background: var(--accent); color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .cs-fig, .cs-bleed { margin: 0; background: var(--tile); }
